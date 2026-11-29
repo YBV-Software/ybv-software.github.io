@@ -3,611 +3,1072 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YBV Software — Native Speed. Local AI. Zero Bloat.</title>
-  <meta name="description" content="YBV Software builds high-craft native desktop software and local AI tools in Rust — Orpheus, Apollo, and upcoming zero-bloat web tooling.">
+  <title>YBV Software — Orpheus v1.0.13 | Cut a 12-Hour Stream in Minutes, 100% Offline</title>
+  <meta
+    name="description"
+    content="YBV Software builds Orpheus — a native Rust video editor for Windows with 12-hour VOD timelines, automatic dead-air silence removal, offline Whisper subtitles, and native .xml/.edl/.srt/MP4 export."
+  >
   <meta name="theme-color" content="#050507">
-  <meta property="og:title" content="YBV Software — Native Speed. Local AI. Zero Bloat.">
-  <meta property="og:description" content="Independent software studio building native Rust applications with offline AI processing and open interoperable outputs.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ybv-software.github.io/">
+  <link rel="canonical" href="https://ybv-software.github.io/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="YBV Software">
+  <meta property="og:url" content="https://ybv-software.github.io/">
+  <meta property="og:title" content="YBV Software — Cut a 12-Hour Stream in Minutes. 100% Offline.">
+  <meta
+    property="og:description"
+    content="Orpheus v1.0.13: Native Rust video editor for Windows with automatic silence removal, offline Whisper subtitles, and Premiere/Resolve/VEGAS export."
+  >
+  <meta property="og:image" content="https://ybv-software.github.io/assets/orpheus-studio-mode.jpg">
+  <meta property="og:image:alt" content="Orpheus v1.0.13 Studio Mode showing multi-track timeline, local Whisper AI subtitles, and Auto-Cut Silence controls">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="625">
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="YBV Software — Cut a 12-Hour Stream in Minutes. 100% Offline.">
+  <meta
+    name="twitter:description"
+    content="Orpheus v1.0.13: Native Rust video editor for Windows — 39.05 MB binary, offline Whisper subtitles, auto silence removal, and native NLE export."
+  >
+  <meta name="twitter:image" content="https://ybv-software.github.io/assets/orpheus-studio-mode.jpg">
+  <meta name="twitter:image:alt" content="Orpheus v1.0.13 Studio Mode desktop interface">
+
+  <!-- Structured Data (SoftwareApplication Schema for Orpheus v1.0.13) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Orpheus",
+    "alternateName": "Orpheus Video Editor",
+    "applicationCategory": "MultimediaApplication",
+    "applicationSubCategory": "Video Editor",
+    "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+    "softwareVersion": "1.0.13",
+    "fileSize": "39.05 MB",
+    "isAccessibleForFree": true,
+    "url": "https://ybv-software.github.io/",
+    "downloadUrl": "https://github.com/YBV-Software/Orpheus/releases/download/v1.0.13/Orpheus-v1.0.13-Setup.exe",
+    "installUrl": "https://github.com/YBV-Software/Orpheus/releases/download/v1.0.13/Orpheus-v1.0.13-Setup.exe",
+    "releaseNotes": "https://github.com/YBV-Software/Orpheus/releases/tag/v1.0.13",
+    "image": "https://ybv-software.github.io/assets/orpheus-studio-mode.jpg",
+    "screenshot": [
+      "https://ybv-software.github.io/assets/orpheus-studio-mode.jpg",
+      "https://ybv-software.github.io/assets/orpheus-creator-mode.jpg",
+      "https://ybv-software.github.io/assets/orpheus-import.jpg",
+      "https://ybv-software.github.io/assets/orpheus-home.jpg"
+    ],
+    "description": "Engineered in Rust for instant 12-hour VOD timeline scrubbing, automatic dead-air silence removal, local Whisper subtitles, and native export to MP4, Premiere Pro / DaVinci Resolve (.xml), VEGAS Pro (.edl), and .srt.",
+    "author": {
+      "@type": "Organization",
+      "name": "YBV Software",
+      "url": "https://ybv-software.github.io/",
+      "sameAs": [
+        "https://github.com/YBV-Software",
+        "https://github.com/YBV-Software/Orpheus"
+      ]
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@115,600;115,700;120,700&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  >
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
-  <!-- Atmospheric Ambient Backdrop -->
-  <div class="ambient-scene" aria-hidden="true">
-    <div class="ambient-orb ambient-orb--primary" data-parallax="0.14"></div>
-    <div class="ambient-orb ambient-orb--secondary" data-parallax="-0.10"></div>
-    <div class="ambient-orb ambient-orb--accent" data-parallax="0.08"></div>
-    <div class="ambient-grid"></div>
-    <div class="ambient-noise"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Ambient Studio Field (Perspective Coordinate Grid + Emerald/Cyan/Cobalt Blooms) -->
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-bloom ambient-bloom--emerald"></div>
+    <div class="ambient-bloom ambient-bloom--cyan"></div>
+    <div class="ambient-bloom ambient-bloom--cobalt"></div>
+    <div class="perspective-grid"></div>
+    <div class="ambient-grain"></div>
   </div>
 
-  <!-- Right-Edge Architectural Scroll Telemetry Rail (Desktop) -->
-  <aside class="scroll-rail" aria-hidden="true">
-    <div class="scroll-rail__track">
-      <div class="scroll-rail__ticks"></div>
-      <div class="scroll-rail__indicator" id="scroll-indicator"></div>
-    </div>
-    <div class="scroll-rail__readout" id="scroll-readout">00%</div>
-  </aside>
-
-  <!-- Sticky Glassmorphic Navbar -->
-  <header class="navbar" id="navbar">
-    <div class="navbar__inner">
-      <a href="#top" class="brand" aria-label="YBV Software Home">
-        <span class="brand__badge">YBV</span>
-        <span class="brand__name">Software</span>
+  <!-- Top Navigation Bar (Product-First — Donations moved to Roadmap & Footer) -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a href="#top" class="studio-brand" aria-label="YBV Software Home">
+        <span class="studio-brand__mark">YBV</span>
+        <span class="studio-brand__name">Software</span>
+        <span class="studio-brand__divider" aria-hidden="true">/</span>
+        <span class="studio-brand__product">ORPHEUS HUB</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#products" class="nav-link">Products</a>
-        <a href="#principles" class="nav-link">Philosophy</a>
-        <a href="https://github.com/YBV-Software" class="nav-link nav-link--external" target="_blank" rel="noopener noreferrer">
+      <nav class="topbar__nav" aria-label="Primary Navigation">
+        <a href="#hero-showcase" class="nav-item">Orpheus</a>
+        <a href="#pipeline" class="nav-item">Export Pipeline</a>
+        <a href="#principles" class="nav-item">Principles</a>
+        <a href="#roadmap" class="nav-item">Roadmap</a>
+        <a href="#faq" class="nav-item">FAQ</a>
+        <a
+          href="https://github.com/YBV-Software"
+          class="nav-item nav-item--ext"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <span>GitHub</span>
-          <svg class="icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <svg class="ico-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
       </nav>
 
-      <div class="donations-anchor" id="donations-anchor">
-        <button
-          type="button"
-          class="btn-donations"
-          id="donations-toggle"
-          aria-expanded="false"
-          aria-controls="donations-popover"
-          aria-haspopup="dialog"
+      <div class="topbar__actions">
+        <a
+          href="https://github.com/YBV-Software/Orpheus/releases/download/v1.0.13/Orpheus-v1.0.13-Setup.exe"
+          class="btn btn--emerald btn--nav"
         >
-          <span class="btn-donations__glow" aria-hidden="true"></span>
-          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M10 16.75C10 16.75 3.25 12.6 3.25 7.45C3.25 5.25 4.95 3.5 7.1 3.5C8.45 3.5 9.6 4.18 10 5.2C10.4 4.18 11.55 3.5 12.9 3.5C15.05 3.5 16.75 5.25 16.75 7.45C16.75 12.6 10 16.75 10 16.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg class="ico-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.25v7.5m0 0L4.75 6.5M8 9.75l3.25-3.25M2.5 13h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>Donations</span>
-        </button>
-
-        <!-- Anchored Dark-Glass Donations Popover -->
-        <div
-          class="donations-popover"
-          id="donations-popover"
-          role="dialog"
-          aria-labelledby="donations-title"
-          aria-modal="false"
-          hidden
-        >
-          <div class="donations-popover__header">
-            <div>
-              <p class="hud-eyebrow">DIRECT SUPPORT</p>
-              <h2 class="donations-popover__title" id="donations-title">Support YBV Software</h2>
-            </div>
-            <button type="button" class="popover-close" id="donations-close" aria-label="Close donations popover">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </button>
-          </div>
-
-          <p class="donations-popover__copy">
-            Help fund independent, local-first software with zero subscriptions or telemetry. Scan via Revolut or use the link below.
-          </p>
-
-          <!-- Local Inline SVG QR Code encoding https://revolut.me/yanismkbt (ISO/IEC 18004 v3-M) -->
-          <div class="qr-frame">
-            <svg
-              class="qr-svg"
-              viewBox="0 0 37 37"
-              width="172"
-              height="172"
-              shape-rendering="crispEdges"
-              role="img"
-              aria-label="QR code for https://revolut.me/yanismkbt"
-            >
-              <rect width="37" height="37" fill="#ffffff"/>
-              <path fill="#050507" d="M4 4h7v1h-7zM12 4h8v1h-8zM21 4h4v1h-4zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM16 5h2v1h-2zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h3v1h-3zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM18 7h2v1h-2zM21 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM14 8h1v1h-1zM18 8h1v1h-1zM20 8h4v1h-4zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h3v1h-3zM19 9h3v1h-3zM23 9h2v1h-2zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h3v1h-3zM16 11h1v1h-1zM19 11h4v1h-4zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h3v1h-3zM16 12h2v1h-2zM19 12h1v1h-1zM21 12h3v1h-3zM26 12h1v1h-1zM29 12h1v1h-1zM31 12h2v1h-2zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h3v1h-3zM15 13h1v1h-1zM17 13h3v1h-3zM21 13h8v1h-8zM32 13h1v1h-1zM4 14h2v1h-2zM7 14h2v1h-2zM10 14h3v1h-3zM14 14h4v1h-4zM20 14h3v1h-3zM25 14h2v1h-2zM28 14h1v1h-1zM30 14h2v1h-2zM5 15h2v1h-2zM9 15h1v1h-1zM15 15h2v1h-2zM20 15h1v1h-1zM22 15h2v1h-2zM26 15h3v1h-3zM32 15h1v1h-1zM6 16h1v1h-1zM8 16h4v1h-4zM16 16h1v1h-1zM18 16h2v1h-2zM21 16h1v1h-1zM23 16h2v1h-2zM29 16h2v1h-2zM4 17h2v1h-2zM7 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h2v1h-2zM30 17h3v1h-3zM6 18h8v1h-8zM15 18h3v1h-3zM19 18h3v1h-3zM23 18h4v1h-4zM28 18h1v1h-1zM30 18h3v1h-3zM4 19h4v1h-4zM9 19h1v1h-1zM12 19h3v1h-3zM18 19h1v1h-1zM20 19h1v1h-1zM23 19h2v1h-2zM27 19h2v1h-2zM31 19h1v1h-1zM4 20h3v1h-3zM8 20h3v1h-3zM13 20h4v1h-4zM18 20h3v1h-3zM22 20h4v1h-4zM28 20h2v1h-2zM31 20h1v1h-1zM5 21h1v1h-1zM7 21h3v1h-3zM13 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM29 21h3v1h-3zM4 22h1v1h-1zM6 22h2v1h-2zM9 22h3v1h-3zM13 22h1v1h-1zM15 22h8v1h-8zM24 22h1v1h-1zM27 22h2v1h-2zM30 22h1v1h-1zM8 23h1v1h-1zM11 23h2v1h-2zM14 23h5v1h-5zM21 23h1v1h-1zM30 23h1v1h-1zM5 24h2v1h-2zM9 24h3v1h-3zM15 24h1v1h-1zM17 24h2v1h-2zM20 24h11v1h-11zM12 25h3v1h-3zM16 25h1v1h-1zM19 25h2v1h-2zM24 25h1v1h-1zM28 25h5v1h-5zM4 26h7v1h-7zM12 26h1v1h-1zM15 26h2v1h-2zM18 26h2v1h-2zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM15 27h5v1h-5zM24 27h1v1h-1zM28 27h2v1h-2zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM14 28h3v1h-3zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h5v1h-5zM30 28h1v1h-1zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h3v1h-3zM23 29h2v1h-2zM27 29h3v1h-3zM31 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h1v1h-1zM15 30h2v1h-2zM21 30h2v1h-2zM24 30h1v1h-1zM27 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM16 31h2v1h-2zM19 31h1v1h-1zM21 31h2v1h-2zM24 31h1v1h-1zM26 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM14 32h1v1h-1zM16 32h2v1h-2zM21 32h4v1h-4zM26 32h2v1h-2zM29 32h1v1h-1zM31 32h1v1h-1z"/>
-            </svg>
-          </div>
-
-          <!-- Revolut Link & One-Click Copy -->
-          <div class="revolut-bar">
-            <a
-              href="https://revolut.me/yanismkbt"
-              class="revolut-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>revolut.me/yanismkbt</span>
-              <svg class="icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <button type="button" class="btn-copy" id="copy-revolut-btn" data-copy-text="https://revolut.me/yanismkbt">
-              <span class="btn-copy__label">Copy</span>
-            </button>
-          </div>
-
-          <!-- Donation Goal Progress Bar -->
-          <div class="goal-card">
-            <div class="goal-card__top">
-              <span class="goal-card__label">Next YBV Tool: Free AI Website Generator</span>
-              <span class="goal-card__amount" id="donation-goal-amount">€0 / €150</span>
-            </div>
-            <div
-              class="goal-track"
-              role="progressbar"
-              aria-label="Next YBV Tool: Free AI Website Generator funding progress"
-              aria-valuemin="0"
-              aria-valuemax="150"
-              aria-valuenow="0"
-              id="donation-goal-bar"
-            >
-              <div class="goal-track__fill" id="donation-goal-fill"></div>
-            </div>
-          </div>
-        </div>
+          <span>Download v1.0.13</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- Main Architectural Frame -->
-  <main class="shell">
-    <!-- Hero Section -->
-    <section class="hero" aria-labelledby="hero-heading">
-      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero__halo" aria-hidden="true"></div>
-
-      <!-- Drafting Corner Crosshairs -->
-      <span class="tick tick--tl" aria-hidden="true"></span>
-      <span class="tick tick--tr" aria-hidden="true"></span>
-      <span class="tick tick--bl" aria-hidden="true"></span>
-      <span class="tick tick--br" aria-hidden="true"></span>
-
-      <div class="hero__content">
-        <div class="hero__pill" data-stagger="0">
-          <span class="status-dot status-dot--live" aria-hidden="true"></span>
-          <span>YBV SOFTWARE STUDIO</span>
-          <span class="pill-sep" aria-hidden="true">•</span>
-          <span>RUST &amp; LOCAL AI</span>
+  <!-- Wide Studio Architectural Frame (Left Live Telemetry Rail + 1360px Main Grid) -->
+  <div class="studio-shell">
+    <!-- Left Peripheral Live Telemetry & Build Status Rail (Wide Desktop) -->
+    <aside class="telemetry-rail" aria-label="Studio Build Telemetry">
+      <div class="telemetry-rail__sticky">
+        <div class="rail-card">
+          <div class="rail-card__head">
+            <span class="pulse-dot pulse-dot--emerald" aria-hidden="true"></span>
+            <span>BUILD LIVE</span>
+          </div>
+          <div class="rail-kv">
+            <span class="rail-kv__k">RELEASE</span>
+            <span class="rail-kv__v">v1.0.13</span>
+          </div>
+          <div class="rail-kv">
+            <span class="rail-kv__k">TARGET</span>
+            <span class="rail-kv__v">WIN64</span>
+          </div>
+          <div class="rail-kv">
+            <span class="rail-kv__k">SIZE</span>
+            <span class="rail-kv__v">39.05 MB</span>
+          </div>
+          <div class="rail-kv">
+            <span class="rail-kv__k">CLOUD</span>
+            <span class="rail-kv__v rail-kv__v--emerald">0ms / OFF</span>
+          </div>
         </div>
 
-        <h1 class="hero__title" id="hero-heading">
-          <span class="hero__line" data-stagger="1">Native speed.</span>
-          <span class="hero__line hero__line--accent" data-stagger="2">Local AI.</span>
-          <span class="hero__line hero__line--serif-wrap" data-stagger="3">Zero <em class="hero__italic">bloat.</em></span>
-        </h1>
+        <div class="rail-card">
+          <div class="rail-card__head">
+            <span>SCRUBBER TC</span>
+          </div>
+          <div class="rail-timecode" id="rail-timecode">04:12:08:00</div>
+          <div class="rail-sub" id="rail-cut-status">SILENCE CUT: ON</div>
+        </div>
 
-        <p class="hero__subtitle" data-stagger="4">
-          Independent desktop software engineered in Rust for creators and builders.
-          Offline intelligence, instant response, and clean outputs that fit right into your workflow.
-        </p>
-
-        <div class="hero__actions" data-stagger="5">
-          <a href="#products" class="btn btn--primary" data-magnetic>
-            <span class="btn__label">Explore Products</span>
-            <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M10 4.5V15.5M10 15.5L5.5 11M10 15.5L14.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+        <nav class="rail-nav" aria-label="Section Index">
+          <a href="#top" class="rail-nav__link is-active" data-section-link="top">
+            <span class="rail-nav__num">00</span>
+            <span>ORPHEUS</span>
           </a>
-          <a
-            href="https://github.com/YBV-Software"
-            class="btn btn--secondary"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-magnetic
-          >
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-            </svg>
-            <span class="btn__label">GitHub Organization</span>
+          <a href="#principles" class="rail-nav__link" data-section-link="principles">
+            <span class="rail-nav__num">01</span>
+            <span>PRINCIPLES</span>
           </a>
-        </div>
+          <a href="#pipeline" class="rail-nav__link" data-section-link="pipeline">
+            <span class="rail-nav__num">02</span>
+            <span>PIPELINE</span>
+          </a>
+          <a href="#roadmap" class="rail-nav__link" data-section-link="roadmap">
+            <span class="rail-nav__num">03</span>
+            <span>ROADMAP</span>
+          </a>
+          <a href="#faq" class="rail-nav__link" data-section-link="faq">
+            <span class="rail-nav__num">04</span>
+            <span>FAQ &amp; LOG</span>
+          </a>
+        </nav>
 
-        <div class="hero__telemetry" data-stagger="6">
-          <div class="telemetry-item">
-            <span class="telemetry-item__key">RUNTIME</span>
-            <span class="telemetry-item__val">Native Rust Binaries</span>
-          </div>
-          <div class="telemetry-divider" aria-hidden="true"></div>
-          <div class="telemetry-item">
-            <span class="telemetry-item__key">INFERENCE</span>
-            <span class="telemetry-item__val">100% On-Device AI</span>
-          </div>
-          <div class="telemetry-divider" aria-hidden="true"></div>
-          <div class="telemetry-item">
-            <span class="telemetry-item__key">INTERCHANGE</span>
-            <span class="telemetry-item__val">MP4 · XML · EDL · SRT</span>
-          </div>
+        <div class="rail-integrity">
+          <span class="rail-integrity__label">SHA-256 VERIFIED</span>
+          <code class="rail-integrity__hash">599b6b0d…aa8b4</code>
         </div>
       </div>
-    </section>
+    </aside>
 
-    <!-- Section 01: Products Showcase -->
-    <section class="section" id="products" aria-labelledby="products-heading">
-      <div class="section-bar">
-        <span class="tick tick--tl" aria-hidden="true"></span>
-        <span class="tick tick--tr" aria-hidden="true"></span>
-        <div class="section-bar__left">
-          <span class="hud-index">01</span>
-          <span class="hud-slash" aria-hidden="true">/</span>
-          <span class="hud-label">PRODUCTS</span>
-        </div>
-        <span class="hud-meta">YBV ECOSYSTEM</span>
-      </div>
-
-      <div class="section-intro" data-reveal>
-        <h2 class="section-title" id="products-heading">
-          Precision tools for <span class="text-highlight">local craft.</span>
-        </h2>
-        <p class="section-lead">
-          Each application is engineered from first principles to run natively on your hardware—no Electron overhead, no cloud queues, no lock-in.
-        </p>
-      </div>
-
-      <div class="bento-grid">
-        <!-- Featured Product: Orpheus -->
-        <article class="card card--featured card--orpheus" data-spotlight data-reveal>
-          <div class="card__accent-line" aria-hidden="true"></div>
-
-          <div class="featured-layout">
-            <div class="featured-layout__info">
-              <div class="card__meta-row">
-                <span class="badge badge--available">
-                  <span class="status-dot status-dot--emerald" aria-hidden="true"></span>
-                  Available • v1.0.13
-                </span>
-                <span class="badge badge--platform">Windows 10/11 x64</span>
+    <!-- Main Studio Column -->
+    <main class="studio-main" id="main-content">
+      <!-- ===============================================================
+           HERO: Outcome-Led Conversion + Interactive Orpheus App Window
+           =============================================================== -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero__grid">
+          <!-- Left Column: Outcome Headline, Primary Download CTA, Metrics & Trust Drawer -->
+          <div class="hero__copy">
+            <div class="orpheus-badge-row">
+              <span class="orpheus-logo-badge" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect x="3.5" y="6.5" width="25" height="19" rx="4.5" stroke="#34d399" stroke-width="2"/>
+                  <path d="M8 16H11.5L13.5 11.2L16.4 20.8L19 13.8L20.9 16H24" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div class="orpheus-badge-meta">
+                <span class="orpheus-badge-meta__title">ORPHEUS <span class="badge-ver">v1.0.13</span></span>
+                <span class="orpheus-badge-meta__sub">NATIVE RUST VIDEO EDITOR • WINDOWS 10/11 X64</span>
               </div>
+            </div>
 
-              <div class="product-head">
-                <div class="product-icon product-icon--orpheus" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" fill="none">
-                    <rect x="3" y="6" width="26" height="20" rx="5" stroke="currentColor" stroke-width="1.8"/>
-                    <path d="M8 16H11.5L13.5 11.5L16.5 20.5L19 14L20.8 16H24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <h1 class="hero__title" id="hero-heading">
+              Cut a 12-hour stream in minutes.
+              <span class="hero__accent">100% offline.</span>
+            </h1>
+
+            <p class="hero__subtitle">
+              Engineered in Rust for instant timeline scrubbing, automatic dead-air silence removal,
+              local Whisper subtitles, and native NLE export.
+            </p>
+
+            <div class="hero__cta-wrap">
+              <div class="hero__cta-row">
+                <a
+                  href="https://github.com/YBV-Software/Orpheus/releases/download/v1.0.13/Orpheus-v1.0.13-Setup.exe"
+                  class="btn btn--primary"
+                >
+                  <svg class="ico-sm" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                    <path d="M9 2.5v8.75m0 0L5.25 7.5M9 11.25l3.75-3.75M2.75 14.5h12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
-                </div>
-                <div>
-                  <h3 class="product-name">Orpheus</h3>
-                  <p class="product-tagline">Local AI Video Editor Built in Rust</p>
-                </div>
-              </div>
+                  <span>Download Orpheus v1.0.13</span>
+                </a>
 
-              <p class="card__desc">
-                Engineered to slice through massive <strong>12-hour VOD timelines</strong> effortlessly.
-                Orpheus pairs instant native Rust timeline responsiveness with automatic silence removal,
-                offline Whisper subtitle generation, and direct native export to <strong>MP4</strong>,
-                <strong>Premiere Pro / DaVinci Resolve (<code>.xml</code>)</strong>,
-                <strong>VEGAS Pro (<code>.edl</code>)</strong>, and <strong><code>.srt</code></strong>.
-              </p>
-
-              <ul class="spec-pills" aria-label="Orpheus key capabilities">
-                <li>12-Hour VOD Timeline</li>
-                <li>Auto Silence Removal</li>
-                <li>Offline Whisper Subtitles</li>
-                <li>MP4 / .xml / .edl / .srt</li>
-              </ul>
-
-              <div class="card__actions">
                 <a
                   href="https://ybv-software.github.io/Orpheus/"
-                  class="btn btn--primary btn--sm"
+                  class="btn btn--secondary"
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-magnetic
                 >
-                  <span class="btn__label">Explore Orpheus</span>
-                  <svg class="icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <span>Explore Orpheus Docs</span>
+                  <svg class="ico-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </a>
-                <a
-                  href="https://github.com/YBV-Software/Orpheus/releases/latest"
-                  class="btn btn--secondary btn--sm"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg class="icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M8 2.5V10.5M8 10.5L4.75 7.25M8 10.5L11.25 7.25M3 13.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </div>
+
+              <p class="cta-meta-line">
+                <span>Windows 10/11 x64</span>
+                <span aria-hidden="true">•</span>
+                <span>39.05 MB</span>
+                <span aria-hidden="true">•</span>
+                <span>Free &amp; Zero Watermarks</span>
+              </p>
+            </div>
+
+            <!-- Concrete Proof & Trust Metrics Strip -->
+            <div class="proof-strip" aria-label="Key technical specifications">
+              <div class="proof-metric" data-spotlight>
+                <span class="proof-metric__val">12h+</span>
+                <span class="proof-metric__label">VOD Timeline</span>
+              </div>
+              <div class="proof-metric" data-spotlight>
+                <span class="proof-metric__val">0ms</span>
+                <span class="proof-metric__label">Cloud Upload</span>
+              </div>
+              <div class="proof-metric" data-spotlight>
+                <span class="proof-metric__val">~39 MB</span>
+                <span class="proof-metric__label">Native Binary</span>
+              </div>
+            </div>
+
+            <!-- Expandable Verify & Install Trust Drawer -->
+            <div class="trust-drawer" id="trust-drawer">
+              <button
+                type="button"
+                class="trust-drawer__trigger"
+                id="trust-drawer-toggle"
+                aria-expanded="false"
+                aria-controls="trust-drawer-panel"
+              >
+                <span class="trust-drawer__left">
+                  <svg class="ico-sm trust-shield" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 2.25L3.75 4.9V9.6C3.75 13.75 6.4 16.95 10 18.15C13.6 16.95 16.25 13.75 16.25 9.6V4.9L10 2.25Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M7.25 10.1L9.15 12L12.95 8.15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
-                  <span class="btn__label">Download v1.0.13</span>
-                </a>
+                  <span>Verify &amp; Install Trust Drawer</span>
+                  <span class="trust-tag">SHA-256 • SmartScreen Guide</span>
+                </span>
+                <svg class="ico-xs trust-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+
+              <div class="trust-drawer__panel" id="trust-drawer-panel" hidden>
+                <div class="trust-block">
+                  <div class="trust-block__head">
+                    <span class="mono-label">SHA-256 CHECKSUM (Orpheus-v1.0.13-Setup.exe)</span>
+                    <div class="trust-block__actions">
+                      <a
+                        href="https://github.com/YBV-Software/Orpheus/releases/tag/v1.0.13"
+                        class="inline-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        GitHub Release
+                      </a>
+                      <button
+                        type="button"
+                        class="btn-mini-copy"
+                        id="copy-sha256-btn"
+                        data-copy-text="599b6b0d552059712719bad319d8827d63f6b5524b30f8d3e65bb58e814aa8b4"
+                      >
+                        Copy SHA-256
+                      </button>
+                    </div>
+                  </div>
+                  <code class="sha-code">599b6b0d552059712719bad319d8827d63f6b5524b30f8d3e65bb58e814aa8b4</code>
+                </div>
+
+                <div class="trust-cols">
+                  <div class="trust-spec">
+                    <h2 class="trust-spec__title">System Requirements</h2>
+                    <ul class="trust-spec__list">
+                      <li><strong>OS:</strong> Windows 10 or Windows 11 (64-bit)</li>
+                      <li><strong>CPU / RAM:</strong> 4-core x64 CPU • 8 GB RAM (16 GB for 4K)</li>
+                      <li><strong>GPU:</strong> Vulkan / DX12 optional for GPU-accelerated Whisper</li>
+                      <li><strong>Network:</strong> Offline after optional 1-time Whisper download</li>
+                    </ul>
+                  </div>
+
+                  <div class="trust-smartscreen">
+                    <h2 class="trust-spec__title">Windows SmartScreen Notice</h2>
+                    <p>
+                      Orpheus is an independent unsigned free binary (no paid corporate EV certificate).
+                      If Windows displays a blue SmartScreen dialog on first launch, click
+                      <strong>More info</strong> → <strong>Run anyway</strong>.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Real Orpheus Desktop App Window + Interactive Scrubbable Timeline -->
+          <div class="hero__showcase" id="hero-showcase">
+            <div class="app-window" data-spotlight>
+              <!-- Native App Window Title Bar & Interactive Mode Tabs -->
+              <div class="app-window__chrome">
+                <div class="app-window__brand">
+                  <img
+                    src="assets/orpheus-icon.svg"
+                    alt="Orpheus Icon"
+                    width="22"
+                    height="22"
+                    class="app-window__icon"
+                  >
+                  <span class="app-window__title">Orpheus v1.0.13</span>
+                  <span class="app-window__sep" aria-hidden="true">—</span>
+                  <span class="app-window__file" id="window-file-label">Studio Mode • VOD_12h_Session.orph</span>
+                </div>
+
+                <div class="mode-tabs" role="tablist" aria-label="Orpheus Workspace Views">
+                  <button
+                    type="button"
+                    class="mode-tab is-active"
+                    role="tab"
+                    id="tab-studio"
+                    aria-selected="true"
+                    aria-controls="app-stage-panel"
+                    data-mode="studio"
+                  >
+                    Studio Mode
+                  </button>
+                  <button
+                    type="button"
+                    class="mode-tab"
+                    role="tab"
+                    id="tab-creator"
+                    aria-selected="false"
+                    aria-controls="app-stage-panel"
+                    data-mode="creator"
+                  >
+                    Creator Mode
+                  </button>
+                  <button
+                    type="button"
+                    class="mode-tab"
+                    role="tab"
+                    id="tab-import"
+                    aria-selected="false"
+                    aria-controls="app-stage-panel"
+                    data-mode="import"
+                  >
+                    Media Import
+                  </button>
+                  <button
+                    type="button"
+                    class="mode-tab mode-tab--icon"
+                    role="tab"
+                    id="tab-home"
+                    aria-selected="false"
+                    aria-controls="app-stage-panel"
+                    data-mode="home"
+                    aria-label="Orpheus Home Screen"
+                    title="Home Screen"
+                  >
+                    <svg class="ico-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M2.5 7.5L8 3L13.5 7.5V13.5H9.75V9.75H6.25V13.5H2.5V7.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Real Desktop Screenshot Stage -->
+              <div class="app-window__stage" id="app-stage-panel" role="tabpanel" aria-labelledby="tab-studio">
+                <img
+                  src="assets/orpheus-studio-mode.jpg"
+                  alt="Orpheus Studio Mode desktop workspace showing Project bin, Program monitor, local Whisper AI Subtitles, Auto-Cut Silence controls, and multi-track timeline"
+                  width="1024"
+                  height="625"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="app-window__img"
+                  id="app-stage-img"
+                >
+                <div class="app-window__caption-overlay">
+                  <span class="stage-chip" id="stage-mode-chip">STUDIO MODE • MULTI-TRACK + LOCAL AI</span>
+                  <span class="stage-desc" id="stage-mode-desc">Real Windows screenshot — Whisper Large v3 Turbo &amp; Auto-Cut Silence running locally</span>
+                </div>
+              </div>
+
+              <!-- Interactive Scrubbable 12-Hour VOD Timeline Bar -->
+              <div class="scrubber-dock" aria-label="Interactive 12-hour VOD timeline preview">
+                <div class="scrubber-dock__top">
+                  <div class="scrubber-readout">
+                    <span class="scrubber-tc" id="scrubber-timecode">04:12:08</span>
+                    <span class="scrubber-total">/ 12:00:00</span>
+                    <span class="scrubber-state" id="scrubber-state-pill">SPEECH ACTIVE</span>
+                  </div>
+
+                  <div class="scrubber-controls">
+                    <button
+                      type="button"
+                      class="silence-toggle is-active"
+                      id="silence-toggle"
+                      aria-pressed="true"
+                    >
+                      <span class="silence-toggle__dot" aria-hidden="true"></span>
+                      <span>Auto-Cut Silence: ON</span>
+                    </button>
+                    <span class="saved-metric" id="saved-metric">-3h 48m dead air</span>
+                  </div>
+                </div>
+
+                <!-- Interactive Scrubbable Tracks -->
+                <div class="scrub-tracks" id="scrub-tracks">
+                  <div class="scrub-playhead" id="scrub-playhead" style="left: 35%;"></div>
+
+                  <div class="scrub-row">
+                    <span class="scrub-tag">V1/A1</span>
+                    <div class="scrub-lane">
+                      <span class="seg seg--active" style="left: 0%; width: 17%;"></span>
+                      <span class="seg seg--silence" style="left: 17%; width: 9%;" title="Dead air silence cut"></span>
+                      <span class="seg seg--active" style="left: 26%; width: 22%;"></span>
+                      <span class="seg seg--silence" style="left: 48%; width: 11%;" title="Dead air silence cut"></span>
+                      <span class="seg seg--active" style="left: 59%; width: 18%;"></span>
+                      <span class="seg seg--silence" style="left: 77%; width: 8%;" title="Dead air silence cut"></span>
+                      <span class="seg seg--active" style="left: 85%; width: 15%;"></span>
+                    </div>
+                  </div>
+
+                  <div class="scrub-row">
+                    <span class="scrub-tag scrub-tag--srt">SRT</span>
+                    <div class="scrub-lane scrub-lane--srt">
+                      <span class="srt-block" style="left: 1%; width: 15%;">Intro &amp; Setup</span>
+                      <span class="srt-block" style="left: 27%; width: 20%;">Boss Run Highlights</span>
+                      <span class="srt-block" style="left: 60%; width: 16%;">Q&amp;A Segment</span>
+                      <span class="srt-block" style="left: 86%; width: 13%;">Outro + Export</span>
+                    </div>
+                  </div>
+
+                  <label class="sr-only" for="timeline-scrubber">Scrub 12-hour VOD timeline</label>
+                  <input
+                    type="range"
+                    id="timeline-scrubber"
+                    class="scrub-range"
+                    min="0"
+                    max="1000"
+                    value="350"
+                    aria-label="Scrub 12-hour VOD timeline from 00:00:00 to 12:00:00"
+                  >
+                </div>
+
+                <div class="scrubber-dock__bottom">
+                  <p class="live-caption" id="live-caption">
+                    <span class="live-caption__tag">WHISPER SRT</span>
+                    <span class="live-caption__text" id="live-caption-text">“Zero frame drops scrubbing 4 hours deep into a 12h VOD.”</span>
+                  </p>
+                  <div class="cue-jumps" aria-label="Jump to timeline cue">
+                    <button type="button" class="cue-btn" data-cue="85">01:01</button>
+                    <button type="button" class="cue-btn" data-cue="215">Silence</button>
+                    <button type="button" class="cue-btn" data-cue="660">Whisper</button>
+                    <button type="button" class="cue-btn" data-cue="910">Export</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           ENGINEERING PRINCIPLES + INTERACTIVE EXPORT PIPELINE (03)
+           =============================================================== -->
+      <section class="section" id="principles" aria-labelledby="principles-heading">
+        <div class="section-head">
+          <div class="section-head__eyebrow">
+            <span class="hud-index">01</span>
+            <span class="hud-sep">/</span>
+            <span>ENGINEERING PRINCIPLES</span>
+          </div>
+          <h2 class="section-title" id="principles-heading">
+            Built for throughput, <span class="hl-emerald">zero cloud tax.</span>
+          </h2>
+        </div>
+
+        <!-- Principles 01 & 02 (Concise, Visually Distinct Pair) -->
+        <div class="principles-top-grid">
+          <article class="principle-card" data-spotlight>
+            <div class="principle-card__top">
+              <span class="principle-pill principle-pill--emerald">ON-DEVICE EXECUTION</span>
+              <span class="principle-glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="9" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M9 2V4M15 2V4M9 20V22M15 20V22M2 9H4M2 15H4M20 9H22M20 15H22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="principle-card__title">01. Local-First Execution</h3>
+            <p class="principle-card__body">
+              Whisper transcription, dead-air detection, color grading, and rendering run strictly on your own CPU &amp; GPU.
+              Multi-gigabyte VODs never upload to a server—zero queues, zero API bills, zero privacy leaks.
+            </p>
+            <div class="principle-card__foot">
+              <span>Offline Whisper ASR</span>
+              <span>No Accounts</span>
+              <span>Zero Telemetry</span>
+            </div>
+          </article>
+
+          <article class="principle-card" data-spotlight>
+            <div class="principle-card__top">
+              <span class="principle-pill principle-pill--cyan">NATIVE RUST CORE</span>
+              <span class="principle-glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="principle-card__title">02. Minimal Footprint</h3>
+            <p class="principle-card__body">
+              Compiled native Rust binary with exact integer tick math and zero Chromium/Electron wrapper.
+              Ships as a lean <strong>39.05 MB</strong> installer that opens cold in under a second and stays fluid across 12-hour timelines.
+            </p>
+            <div class="principle-card__foot">
+              <span>39.05 MB Installer</span>
+              <span>No Electron</span>
+              <span>60fps Native UI</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Principle 03 Redesigned: Full-Width Interactive Export Pipeline Diagram -->
+        <article class="pipeline-card" id="pipeline" data-spotlight aria-labelledby="pipeline-heading">
+          <div class="pipeline-card__header">
+            <div>
+              <span class="principle-pill principle-pill--cobalt">OPEN INTERCHANGE • ORPHEUS → YOUR NLE</span>
+              <h3 class="pipeline-card__title" id="pipeline-heading">03. Interoperable Output</h3>
+              <p class="pipeline-card__sub">
+                Start fast in Orpheus, finish anywhere. Click any export target below to inspect the exact generated output and NLE handoff workflow.
+              </p>
+            </div>
+            <span class="pipeline-hint">CLICK A TARGET NODE TO PREVIEW</span>
+          </div>
+
+          <!-- 3-Column Visual Node Diagram -->
+          <div class="pipeline-diagram">
+            <!-- Left Source Node -->
+            <div class="pipe-node pipe-node--source">
+              <div class="pipe-node__head">
+                <img src="assets/orpheus-icon.svg" alt="" width="28" height="28" aria-hidden="true">
+                <div>
+                  <span class="pipe-node__kicker">SOURCE PROJECT</span>
+                  <strong class="pipe-node__name">Orpheus Timeline</strong>
+                </div>
+              </div>
+              <ul class="pipe-node__tags">
+                <li><span class="tag-dot tag-dot--emerald"></span>AI Silence Cuts</li>
+                <li><span class="tag-dot tag-dot--cyan"></span>Whisper Captions</li>
+                <li><span class="tag-dot tag-dot--cobalt"></span>12h+ Multi-Track Edits</li>
+              </ul>
+            </div>
+
+            <!-- Connector 1 -->
+            <div class="pipe-wire" aria-hidden="true">
+              <svg viewBox="0 0 96 40" fill="none" preserveAspectRatio="none">
+                <path d="M0 20 H96" stroke="rgba(52,211,153,0.45)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <circle class="pipe-pulse" cx="48" cy="20" r="3.5" fill="#34d399"/>
+              </svg>
+            </div>
+
+            <!-- Center Engine Node -->
+            <div class="pipe-node pipe-node--engine">
+              <span class="engine-ring" aria-hidden="true"></span>
+              <span class="pipe-node__kicker">DETERMINISTIC CORE</span>
+              <strong class="pipe-node__name">Rust Native Exporter</strong>
+              <p class="pipe-node__meta">Exact integer ticks • Non-destructive cut translation • Local hardware encode</p>
+              <div class="engine-badges">
+                <span>ZERO CLOUD</span>
+                <span>FRAME-EXACT</span>
               </div>
             </div>
 
-            <!-- Bespoke Studio NLE Timeline Preview -->
-            <div class="orpheus-preview" aria-hidden="true">
-              <div class="preview-chrome">
-                <div class="preview-dots">
-                  <span></span><span></span><span></span>
-                </div>
-                <span class="preview-title">ORPHEUS // VOD_SESSION_12H.ORPH</span>
-                <span class="preview-badge">RUST CORE • 0ms CLOUD</span>
+            <!-- Connector 2 (4-Way Bus) -->
+            <div class="pipe-wire pipe-wire--fan" aria-hidden="true">
+              <svg viewBox="0 0 96 220" fill="none" preserveAspectRatio="none">
+                <path d="M0 110 C42 110, 48 28, 96 28" stroke="rgba(116,170,255,0.45)" stroke-width="1.5"/>
+                <path d="M0 110 C42 110, 48 82, 96 82" stroke="rgba(116,170,255,0.35)" stroke-width="1.5"/>
+                <path d="M0 110 C42 110, 48 138, 96 138" stroke="rgba(56,189,248,0.38)" stroke-width="1.5"/>
+                <path d="M0 110 C42 110, 48 192, 96 192" stroke="rgba(52,211,153,0.45)" stroke-width="1.5"/>
+              </svg>
+            </div>
+
+            <!-- Right Interactive Target Nodes -->
+            <div class="pipe-targets" role="tablist" aria-label="Export Output Formats">
+              <button
+                type="button"
+                class="target-node is-active"
+                role="tab"
+                id="target-xml"
+                aria-selected="true"
+                aria-controls="pipeline-inspector"
+                data-export="xml"
+              >
+                <span class="target-node__ext target-node__ext--blue">.xml</span>
+                <span class="target-node__info">
+                  <strong>Premiere Pro &amp; DaVinci Resolve</strong>
+                  <span>Final Cut / xmeml v4 non-destructive cuts</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="target-node"
+                role="tab"
+                id="target-edl"
+                aria-selected="false"
+                aria-controls="pipeline-inspector"
+                data-export="edl"
+              >
+                <span class="target-node__ext target-node__ext--violet">.edl</span>
+                <span class="target-node__info">
+                  <strong>VEGAS Pro</strong>
+                  <span>CMX 3600 edit decision list</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="target-node"
+                role="tab"
+                id="target-srt"
+                aria-selected="false"
+                aria-controls="pipeline-inspector"
+                data-export="srt"
+              >
+                <span class="target-node__ext target-node__ext--cyan">.srt</span>
+                <span class="target-node__info">
+                  <strong>Universal Subtitles</strong>
+                  <span>Frame-accurate Whisper captions</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="target-node"
+                role="tab"
+                id="target-mp4"
+                aria-selected="false"
+                aria-controls="pipeline-inspector"
+                data-export="mp4"
+              >
+                <span class="target-node__ext target-node__ext--emerald">.mp4</span>
+                <span class="target-node__info">
+                  <strong>Direct Render</strong>
+                  <span>Hardware-accelerated H.264 / HEVC</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Output & Workflow Inspector Panel -->
+          <div class="pipeline-inspector" id="pipeline-inspector" role="tabpanel" aria-labelledby="target-xml">
+            <div class="inspector-code">
+              <div class="inspector-code__bar">
+                <span class="mono-label" id="inspector-filename">vod_cut_sequence.xml</span>
+                <span class="inspector-spec" id="inspector-spec">XMEML v4 • NON-DESTRUCTIVE TIMELINE</span>
               </div>
+              <pre class="inspector-pre"><code id="inspector-snippet">&lt;xmeml version="4"&gt;
+  &lt;sequence id="orpheus-vod-01"&gt;
+    &lt;name&gt;VOD_12h_AutoCut&lt;/name&gt;
+    &lt;rate&gt;&lt;timebase&gt;60&lt;/timebase&gt;&lt;/rate&gt;
+    &lt;clipitem id="clip-001"&gt;
+      &lt;start&gt;0&lt;/start&gt;&lt;end&gt;14820&lt;/end&gt; &lt;!-- dead air removed --&gt;
+    &lt;/clipitem&gt;
+  &lt;/sequence&gt;
+&lt;/xmeml&gt;</code></pre>
+            </div>
 
-              <div class="preview-body">
-                <div class="timeline-ruler">
-                  <span>00:00:00</span>
-                  <span>03:00:00</span>
-                  <span>06:00:00</span>
-                  <span>09:00:00</span>
-                  <span>12:00:00</span>
-                </div>
-
-                <div class="timeline-stage">
-                  <div class="timeline-playhead"></div>
-
-                  <!-- Video Track -->
-                  <div class="track-row">
-                    <span class="track-tag">V1</span>
-                    <div class="track-lane">
-                      <div class="clip clip--video" style="left: 2%; width: 28%;"><span>VOD_CAM_A.MP4</span></div>
-                      <div class="clip clip--cut" style="left: 31%; width: 8%;"><span>SILENCE</span></div>
-                      <div class="clip clip--video" style="left: 40%; width: 32%;"><span>HIGHLIGHT_SEG_02</span></div>
-                      <div class="clip clip--cut" style="left: 73%; width: 6%;"><span>CUT</span></div>
-                      <div class="clip clip--video" style="left: 80%; width: 18%;"><span>OUTRO</span></div>
-                    </div>
-                  </div>
-
-                  <!-- Audio Waveform Track -->
-                  <div class="track-row">
-                    <span class="track-tag">A1</span>
-                    <div class="track-lane track-lane--wave">
-                      <div class="waveform" style="left: 2%; width: 28%;">
-                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                      </div>
-                      <div class="waveform waveform--muted" style="left: 31%; width: 8%;">
-                        <i></i><i></i><i></i>
-                      </div>
-                      <div class="waveform" style="left: 40%; width: 32%;">
-                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                      </div>
-                      <div class="waveform waveform--muted" style="left: 73%; width: 6%;">
-                        <i></i><i></i>
-                      </div>
-                      <div class="waveform" style="left: 80%; width: 18%;">
-                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Offline Whisper Subtitle Track -->
-                  <div class="track-row">
-                    <span class="track-tag track-tag--sub">SRT</span>
-                    <div class="track-lane">
-                      <div class="clip clip--sub" style="left: 2%; width: 28%;"><span>Whisper local ASR</span></div>
-                      <div class="clip clip--sub" style="left: 40%; width: 32%;"><span>“Auto-cut dead air.”</span></div>
-                      <div class="clip clip--sub" style="left: 80%; width: 18%;"><span>Ready</span></div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="preview-footer">
-                  <span class="export-label">NATIVE EXPORT</span>
-                  <div class="export-chips">
-                    <span class="export-chip export-chip--active">MP4</span>
-                    <span class="export-chip">Premiere / Resolve .xml</span>
-                    <span class="export-chip">VEGAS .edl</span>
-                    <span class="export-chip">.srt</span>
-                  </div>
-                </div>
-              </div>
+            <div class="inspector-workflow">
+              <span class="mono-label">HANDOFF WORKFLOW</span>
+              <h4 class="inspector-workflow__title" id="inspector-title">Premiere Pro &amp; DaVinci Resolve (.xml)</h4>
+              <p class="inspector-workflow__desc" id="inspector-desc">
+                Import your entire silence-trimmed timeline directly into Adobe Premiere Pro or DaVinci Resolve without re-encoding your original 12-hour recording.
+              </p>
+              <ol class="inspector-steps" id="inspector-steps">
+                <li>Run Auto-Cut Silence &amp; Whisper captions inside Orpheus.</li>
+                <li>Export sequence as <code>.xml</code> (xmeml v4) in under a second.</li>
+                <li>Open Premiere Pro or Resolve → <strong>File → Import</strong> to resume grading or VFX.</li>
+              </ol>
             </div>
           </div>
         </article>
+      </section>
 
-        <!-- Product 2: Apollo -->
-        <article class="card card--apollo" id="apollo" data-spotlight data-reveal data-reveal-delay="80">
-          <div class="card__accent-line" aria-hidden="true"></div>
-
-          <div class="card__meta-row">
-            <span class="badge badge--dev">
-              <span class="status-dot status-dot--violet" aria-hidden="true"></span>
-              In Development
-            </span>
-            <span class="hud-code">YBV // 02</span>
+      <!-- ===============================================================
+           COMPACT STUDIO ROADMAP STRIP (Apollo + WebGen + Support YBV)
+           =============================================================== -->
+      <section class="section" id="roadmap" aria-labelledby="roadmap-heading">
+        <div class="section-head section-head--compact">
+          <div class="section-head__eyebrow">
+            <span class="hud-index">02</span>
+            <span class="hud-sep">/</span>
+            <span>STUDIO ROADMAP</span>
           </div>
+          <h2 class="section-title section-title--sm" id="roadmap-heading">
+            Next in the YBV Ecosystem
+          </h2>
+        </div>
 
-          <div class="product-head">
-            <div class="product-icon product-icon--apollo" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="1.7"/>
-                <circle cx="16" cy="16" r="4.5" stroke="currentColor" stroke-width="1.7"/>
-                <path d="M16 3V7M16 25V29M3 16H7M25 16H29" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-              </svg>
+        <div class="roadmap-strip">
+          <article class="roadmap-item" id="apollo" data-spotlight>
+            <div class="roadmap-item__head">
+              <span class="roadmap-icon roadmap-icon--apollo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M12 2.5V5M12 19V21.5M2.5 12H5M19 12H21.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div>
+                <h3 class="roadmap-item__name">Apollo</h3>
+                <span class="status-pill status-pill--dev">Status: In Development</span>
+              </div>
             </div>
-            <div>
-              <h3 class="product-name">Apollo</h3>
-              <p class="product-tagline">Next-Gen Local Creative Media Tool</p>
+            <p class="roadmap-item__desc">
+              Local AI photo &amp; image editor — non-destructive layers, masks, and native GPU speed, 100% offline.
+            </p>
+          </article>
+
+          <article class="roadmap-item" id="webgen" data-spotlight>
+            <div class="roadmap-item__head">
+              <span class="roadmap-icon roadmap-icon--webgen" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4.5" width="18" height="15" rx="3" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M3 9H21M9.5 13L7.5 15L9.5 17M14.5 13L16.5 15L14.5 17M12.6 12.2L11.4 17.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <h3 class="roadmap-item__name">YBV AI Website Generator</h3>
+                <span class="status-pill status-pill--roadmap">Status: Roadmap</span>
+              </div>
             </div>
-          </div>
+            <p class="roadmap-item__desc">
+              Free AI-powered generator that outputs clean, production-grade static websites with zero framework bloat.
+            </p>
+          </article>
 
-          <p class="card__desc">
-            The next pillar in the YBV Software ecosystem—designed from the ground up for
-            high-speed creative media workflows, responsive native rendering, and completely offline AI processing.
-          </p>
-
-          <div class="mini-schematic" aria-hidden="true">
-            <svg viewBox="0 0 320 76" fill="none" class="schematic-svg">
-              <defs>
-                <linearGradient id="apollo-line" x1="0" y1="38" x2="320" y2="38" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0"/>
-                  <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.85"/>
-                  <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <line x1="12" y1="38" x2="308" y2="38" stroke="url(#apollo-line)" stroke-width="1"/>
-              <path d="M24 38 C 68 12, 102 64, 160 38 C 218 12, 252 64, 296 38" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1.5" fill="none"/>
-              <circle cx="88" cy="38" r="3" fill="#c4b5fd"/>
-              <circle cx="160" cy="38" r="5" fill="#8b5cf6" fill-opacity="0.35" stroke="#c4b5fd" stroke-width="1.2"/>
-              <circle cx="232" cy="38" r="3" fill="#c4b5fd"/>
-            </svg>
-            <span class="mini-schematic__tag">LOCAL PIPELINE • ARCHITECTURE ACTIVE</span>
-          </div>
-
-          <ul class="spec-pills" aria-label="Apollo pillars">
-            <li>Native Speed</li>
-            <li>Offline AI Engine</li>
-            <li>Zero Cloud Dependency</li>
-          </ul>
-        </article>
-
-        <!-- Product 3: YBV AI Website Generator -->
-        <article class="card card--webgen" id="webgen" data-spotlight data-reveal data-reveal-delay="160">
-          <div class="card__accent-line" aria-hidden="true"></div>
-
-          <div class="card__meta-row">
-            <span class="badge badge--roadmap">
-              <span class="status-dot status-dot--blue" aria-hidden="true"></span>
-              Roadmap Goal
-            </span>
-            <span class="hud-code">YBV // 03</span>
-          </div>
-
-          <div class="product-head">
-            <div class="product-icon product-icon--webgen" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <rect x="4" y="6" width="24" height="20" rx="4" stroke="currentColor" stroke-width="1.7"/>
-                <path d="M4 11.5H28" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M12.5 16L10 18.5L12.5 21M19.5 16L22 18.5L19.5 21M17 15.2L15 21.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+          <!-- Support YBV Trigger at End of Roadmap Strip -->
+          <div class="roadmap-support" data-spotlight>
+            <div class="roadmap-support__meta">
+              <span class="mono-label">FUND NEXT FREE TOOL</span>
+              <span class="roadmap-support__goal" data-goal-amount>€0 / €150</span>
             </div>
-            <div>
-              <h3 class="product-name">YBV AI Website Generator</h3>
-              <p class="product-tagline">Free Production-Grade Static Site Builder</p>
+            <div class="mini-goal-track" aria-hidden="true">
+              <div class="mini-goal-fill" data-goal-fill></div>
             </div>
-          </div>
-
-          <p class="card__desc">
-            An upcoming free, AI-powered generator that crafts clean, production-grade websites
-            with <strong>zero framework bloat</strong>—exporting crisp, self-contained HTML, CSS, and JavaScript you own outright.
-          </p>
-
-          <div class="card-goal-inline">
-            <div class="card-goal-inline__top">
-              <span class="hud-micro">COMMUNITY MILESTONE</span>
-              <span class="card-goal-inline__val" data-goal-amount>€0 / €150</span>
-            </div>
-            <div class="goal-track goal-track--subtle" aria-hidden="true">
-              <div class="goal-track__fill" data-goal-fill></div>
-            </div>
-          </div>
-
-          <div class="card__actions">
-            <button type="button" class="btn btn--accent btn--sm" data-open-donations>
-              <svg class="icon-xs" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <button
+              type="button"
+              class="btn btn--support"
+              data-donations-trigger
+              aria-expanded="false"
+              aria-controls="donations-popover"
+              aria-haspopup="dialog"
+            >
+              <svg class="ico-xs" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M10 16.75C10 16.75 3.25 12.6 3.25 7.45C3.25 5.25 4.95 3.5 7.1 3.5C8.45 3.5 9.6 4.18 10 5.2C10.4 4.18 11.55 3.5 12.9 3.5C15.05 3.5 16.75 5.25 16.75 7.45C16.75 12.6 10 16.75 10 16.75Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span class="btn__label">Support This Goal</span>
+              <span>Support YBV</span>
             </button>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Section 02: Engineering Principles -->
-    <section class="section" id="principles" aria-labelledby="principles-heading">
-      <div class="section-bar">
-        <span class="tick tick--tl" aria-hidden="true"></span>
-        <span class="tick tick--tr" aria-hidden="true"></span>
-        <div class="section-bar__left">
-          <span class="hud-index">02</span>
-          <span class="hud-slash" aria-hidden="true">/</span>
-          <span class="hud-label">PHILOSOPHY</span>
         </div>
-        <span class="hud-meta">ENGINEERING PRINCIPLES</span>
-      </div>
+      </section>
 
-      <div class="section-intro" data-reveal>
-        <h2 class="section-title" id="principles-heading">
-          Software that respects <span class="text-highlight">your machine.</span>
-        </h2>
-        <p class="section-lead">
-          Three non-negotiable standards guide every line of code shipped under YBV Software.
-        </p>
-      </div>
-
-      <div class="principles-grid">
-        <article class="card principle-card" data-spotlight data-reveal>
-          <div class="card__accent-line" aria-hidden="true"></div>
-          <div class="principle-card__head">
-            <span class="principle-num">ON-DEVICE</span>
-            <div class="principle-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/>
-                <rect x="9" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/>
-                <path d="M9 2V4M15 2V4M9 20V22M15 20V22M2 9H4M2 15H4M20 9H22M20 15H22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              </svg>
-            </div>
+      <!-- ===============================================================
+           COMPACT FAQ & CHANGELOG (v1.0.13)
+           =============================================================== -->
+      <section class="section" id="faq" aria-labelledby="faq-heading">
+        <div class="section-head section-head--compact">
+          <div class="section-head__eyebrow">
+            <span class="hud-index">03</span>
+            <span class="hud-sep">/</span>
+            <span>FAQ &amp; RELEASE NOTES</span>
           </div>
-          <h3 class="principle-title">01. Local-First Execution</h3>
-          <p class="card__desc">
-            Every AI model, timeline scrub, and export runs directly on your own CPU and GPU.
-            Your footage and projects never get uploaded to third-party servers—working smoothly even completely offline.
-          </p>
-        </article>
+          <h2 class="section-title section-title--sm" id="faq-heading">
+            Common Questions &amp; <span class="hl-emerald">v1.0.13</span> Changelog
+          </h2>
+        </div>
 
-        <article class="card principle-card" data-spotlight data-reveal data-reveal-delay="90">
-          <div class="card__accent-line" aria-hidden="true"></div>
-          <div class="principle-card__head">
-            <span class="principle-num">NATIVE RUST</span>
-            <div class="principle-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
+        <div class="faq-changelog-grid">
+          <!-- FAQ Accordion -->
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary class="faq-summary">
+                <span>Why does Windows SmartScreen warn about the installer?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  Orpheus is an independent, free desktop binary without a paid corporate EV code-signing certificate,
+                  so Windows SmartScreen displays a standard unknown-publisher notice on first run.
+                  You can verify the exact SHA-256 hash (<code>599b6b0d…14aa8b4</code>) against GitHub Releases, then click
+                  <strong>More info → Run anyway</strong> to install safely.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>What are the GPU &amp; CPU requirements for local Whisper subtitles?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  Orpheus runs on any modern 4-core 64-bit Intel or AMD CPU with 8 GB RAM (16 GB recommended for 4K).
+                  For fastest Whisper transcription, select <strong>GPU Compute</strong> (Vulkan / DX12) in the AI Subtitles panel,
+                  or switch to <strong>CPU Compatibility</strong> mode on integrated graphics. The Whisper model downloads once on first use, then runs 100% offline.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>How do I import Orpheus cuts into Premiere Pro, DaVinci Resolve, or VEGAS Pro?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  After running Auto-Cut Silence or Whisper captions in Orpheus, open <strong>Export</strong> and pick
+                  <code>.xml</code> (xmeml v4) for Premiere Pro &amp; DaVinci Resolve, <code>.edl</code> (CMX 3600) for VEGAS Pro,
+                  or <code>.srt</code> for universal captions. Import that lightweight file into your NLE—it links non-destructively to your original source footage.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>What is the pricing, watermark policy, and privacy guarantee?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  Orpheus is <strong>100% free</strong> with zero subscriptions, zero export watermarks, and no account sign-in.
+                  All video decoding, silence analysis, AI transcription, and rendering execute locally on your PC—nothing is uploaded to external servers.
+                </p>
+              </div>
+            </details>
           </div>
-          <h3 class="principle-title">02. Minimal Footprint</h3>
-          <p class="card__desc">
-            Compiled native Rust binaries and lean static standards instead of heavy bundled browsers.
-            Fast cold starts, disciplined memory budgets, and fluid 60fps interaction on real-world workloads.
-          </p>
-        </article>
 
-        <article class="card principle-card" data-spotlight data-reveal data-reveal-delay="180">
-          <div class="card__accent-line" aria-hidden="true"></div>
-          <div class="principle-card__head">
-            <span class="principle-num">OPEN FORMATS</span>
-            <div class="principle-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M7 7H17V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M7 17L17 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.35"/>
-              </svg>
+          <!-- v1.0.13 Changelog Card -->
+          <aside class="changelog-card" aria-labelledby="changelog-heading">
+            <div class="changelog-card__head">
+              <div>
+                <span class="mono-label">LATEST RELEASE</span>
+                <h3 class="changelog-card__title" id="changelog-heading">Orpheus v1.0.13</h3>
+              </div>
+              <a
+                href="https://github.com/YBV-Software/Orpheus/releases/tag/v1.0.13"
+                class="inline-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Release Notes ↗
+              </a>
             </div>
-          </div>
-          <h3 class="principle-title">03. Interoperable Output</h3>
-          <p class="card__desc">
-            Your work stays yours. YBV tools export standard, open formats—MP4, Premiere &amp; DaVinci Resolve
-            <code>.xml</code>, VEGAS <code>.edl</code>, <code>.srt</code> subtitles, and clean static code—never walled gardens.
-          </p>
-        </article>
+
+            <ul class="changelog-list">
+              <li>
+                <span class="cl-tag cl-tag--feat">CORE</span>
+                <span>Native Rust 12h+ VOD timeline architecture with instant scrubbing and zero-frame-drop seeking.</span>
+              </li>
+              <li>
+                <span class="cl-tag cl-tag--ai">LOCAL AI</span>
+                <span>Offline Whisper Large v3 Turbo subtitles with GPU / CPU compute selector and Bold Pop-In / Reels / Standard styles.</span>
+              </li>
+              <li>
+                <span class="cl-tag cl-tag--ai">PACING</span>
+                <span>One-click Auto-Cut Silence with configurable dB threshold, minimum pause duration, and cut padding.</span>
+              </li>
+              <li>
+                <span class="cl-tag cl-tag--io">EXPORT</span>
+                <span>Direct hardware-accelerated MP4 plus non-destructive <code>.xml</code>, <code>.edl</code>, and <code>.srt</code> interchange.</span>
+              </li>
+            </ul>
+
+            <div class="changelog-card__foot">
+              <a
+                href="https://github.com/YBV-Software/Orpheus/releases/download/v1.0.13/Orpheus-v1.0.13-Setup.exe"
+                class="btn btn--emerald btn--full"
+              >
+                <span>Download Orpheus-v1.0.13-Setup.exe (39.05 MB)</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           FOOTER (With Support YBV Popover Trigger)
+           =============================================================== -->
+      <footer class="footer">
+        <div class="footer__left">
+          <a href="#top" class="studio-brand studio-brand--sm">
+            <span class="studio-brand__mark">YBV</span>
+            <span class="studio-brand__name">Software</span>
+          </a>
+          <span class="footer__copy">© 2026 YBV Software</span>
+        </div>
+
+        <div class="footer__right">
+          <nav class="footer__links" aria-label="Footer Links">
+            <a href="https://ybv-software.github.io/Orpheus/" class="footer-link" target="_blank" rel="noopener noreferrer">Orpheus</a>
+            <a href="https://github.com/YBV-Software" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://revolut.me/yanismkbt" class="footer-link" target="_blank" rel="noopener noreferrer">Revolut</a>
+          </nav>
+
+          <button
+            type="button"
+            class="btn btn--support btn--sm"
+            data-donations-trigger
+            aria-expanded="false"
+            aria-controls="donations-popover"
+            aria-haspopup="dialog"
+          >
+            <svg class="ico-xs" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 16.75C10 16.75 3.25 12.6 3.25 7.45C3.25 5.25 4.95 3.5 7.1 3.5C8.45 3.5 9.6 4.18 10 5.2C10.4 4.18 11.55 3.5 12.9 3.5C15.05 3.5 16.75 5.25 16.75 7.45C16.75 12.6 10 16.75 10 16.75Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Support YBV</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Anchored Dark-Glass Support / Donations Popover (Triggered from Roadmap or Footer) -->
+  <div
+    class="donations-popover"
+    id="donations-popover"
+    role="dialog"
+    aria-labelledby="donations-title"
+    aria-modal="false"
+    hidden
+  >
+    <div class="donations-popover__head">
+      <div>
+        <span class="mono-label mono-label--emerald">DIRECT SUPPORT VIA REVOLUT</span>
+        <h2 class="donations-popover__title" id="donations-title">Support YBV Software</h2>
       </div>
-    </section>
-  </main>
-
-  <!-- Architectural Footer -->
-  <footer class="footer">
-    <div class="footer__inner">
-      <span class="tick tick--tl" aria-hidden="true"></span>
-      <span class="tick tick--tr" aria-hidden="true"></span>
-
-      <div class="footer__brand">
-        <a href="#top" class="brand brand--sm">
-          <span class="brand__badge">YBV</span>
-          <span class="brand__name">Software</span>
-        </a>
-        <p class="footer__copy">© 2026 YBV Software</p>
-      </div>
-
-      <nav class="footer__links" aria-label="Footer Links">
-        <a href="https://ybv-software.github.io/Orpheus/" class="footer-link" target="_blank" rel="noopener noreferrer">Orpheus</a>
-        <a href="https://github.com/YBV-Software" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://revolut.me/yanismkbt" class="footer-link" target="_blank" rel="noopener noreferrer">Revolut</a>
-      </nav>
+      <button type="button" class="popover-close" id="donations-close" aria-label="Close support popover">
+        <svg class="ico-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
     </div>
-  </footer>
+
+    <p class="donations-popover__copy">
+      Help keep YBV desktop tools free, offline, and watermark-free. Scan via Revolut or copy the link below.
+    </p>
+
+    <!-- Local Inline SVG QR Code encoding https://revolut.me/yanismkbt (ISO/IEC 18004 v3-M) -->
+    <div class="qr-well">
+      <svg
+        class="qr-svg"
+        viewBox="0 0 37 37"
+        width="168"
+        height="168"
+        shape-rendering="crispEdges"
+        role="img"
+        aria-label="QR code for https://revolut.me/yanismkbt"
+      >
+        <rect width="37" height="37" fill="#ffffff"/>
+        <path fill="#050507" d="M4 4h7v1h-7zM12 4h8v1h-8zM21 4h4v1h-4zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM16 5h2v1h-2zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h3v1h-3zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM18 7h2v1h-2zM21 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM14 8h1v1h-1zM18 8h1v1h-1zM20 8h4v1h-4zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h3v1h-3zM19 9h3v1h-3zM23 9h2v1h-2zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h3v1h-3zM16 11h1v1h-1zM19 11h4v1h-4zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h3v1h-3zM16 12h2v1h-2zM19 12h1v1h-1zM21 12h3v1h-3zM26 12h1v1h-1zM29 12h1v1h-1zM31 12h2v1h-2zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h3v1h-3zM15 13h1v1h-1zM17 13h3v1h-3zM21 13h8v1h-8zM32 13h1v1h-1zM4 14h2v1h-2zM7 14h2v1h-2zM10 14h3v1h-3zM14 14h4v1h-4zM20 14h3v1h-3zM25 14h2v1h-2zM28 14h1v1h-1zM30 14h2v1h-2zM5 15h2v1h-2zM9 15h1v1h-1zM15 15h2v1h-2zM20 15h1v1h-1zM22 15h2v1h-2zM26 15h3v1h-3zM32 15h1v1h-1zM6 16h1v1h-1zM8 16h4v1h-4zM16 16h1v1h-1zM18 16h2v1h-2zM21 16h1v1h-1zM23 16h2v1h-2zM29 16h2v1h-2zM4 17h2v1h-2zM7 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h2v1h-2zM30 17h3v1h-3zM6 18h8v1h-8zM15 18h3v1h-3zM19 18h3v1h-3zM23 18h4v1h-4zM28 18h1v1h-1zM30 18h3v1h-3zM4 19h4v1h-4zM9 19h1v1h-1zM12 19h3v1h-3zM18 19h1v1h-1zM20 19h1v1h-1zM23 19h2v1h-2zM27 19h2v1h-2zM31 19h1v1h-1zM4 20h3v1h-3zM8 20h3v1h-3zM13 20h4v1h-4zM18 20h3v1h-3zM22 20h4v1h-4zM28 20h2v1h-2zM31 20h1v1h-1zM5 21h1v1h-1zM7 21h3v1h-3zM13 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM29 21h3v1h-3zM4 22h1v1h-1zM6 22h2v1h-2zM9 22h3v1h-3zM13 22h1v1h-1zM15 22h8v1h-8zM24 22h1v1h-1zM27 22h2v1h-2zM30 22h1v1h-1zM8 23h1v1h-1zM11 23h2v1h-2zM14 23h5v1h-5zM21 23h1v1h-1zM30 23h1v1h-1zM5 24h2v1h-2zM9 24h3v1h-3zM15 24h1v1h-1zM17 24h2v1h-2zM20 24h11v1h-11zM12 25h3v1h-3zM16 25h1v1h-1zM19 25h2v1h-2zM24 25h1v1h-1zM28 25h5v1h-5zM4 26h7v1h-7zM12 26h1v1h-1zM15 26h2v1h-2zM18 26h2v1h-2zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM15 27h5v1h-5zM24 27h1v1h-1zM28 27h2v1h-2zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM14 28h3v1h-3zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h5v1h-5zM30 28h1v1h-1zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h3v1h-3zM23 29h2v1h-2zM27 29h3v1h-3zM31 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h1v1h-1zM15 30h2v1h-2zM21 30h2v1h-2zM24 30h1v1h-1zM27 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM16 31h2v1h-2zM19 31h1v1h-1zM21 31h2v1h-2zM24 31h1v1h-1zM26 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM14 32h1v1h-1zM16 32h2v1h-2zM21 32h4v1h-4zM26 32h2v1h-2zM29 32h1v1h-1zM31 32h1v1h-1z"/>
+      </svg>
+    </div>
+
+    <div class="revolut-row">
+      <a
+        href="https://revolut.me/yanismkbt"
+        class="revolut-url"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>revolut.me/yanismkbt</span>
+        <svg class="ico-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <button type="button" class="btn-mini-copy" id="copy-revolut-btn" data-copy-text="https://revolut.me/yanismkbt">
+        Copy
+      </button>
+    </div>
+
+    <div class="goal-panel">
+      <div class="goal-panel__head">
+        <span class="goal-panel__title">Next YBV Tool: Free AI Website Generator</span>
+        <span class="goal-panel__amount" id="donation-goal-amount" data-goal-amount>€0 / €150</span>
+      </div>
+      <div
+        class="goal-track"
+        role="progressbar"
+        aria-label="Next YBV Tool: Free AI Website Generator funding progress"
+        aria-valuemin="0"
+        aria-valuemax="150"
+        aria-valuenow="0"
+        id="donation-goal-bar"
+      >
+        <div class="goal-track__fill" id="donation-goal-fill" data-goal-fill></div>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js" defer></script>
 </body>
