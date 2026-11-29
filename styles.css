@@ -348,6 +348,17 @@ button {
   font-size: 0.82rem;
 }
 
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn--support.btn--nav {
+  padding: 8px 14px;
+  font-size: 0.72rem;
+}
+
 .btn--support.btn--sm {
   padding: 8px 13px;
   font-size: 0.72rem;
@@ -375,42 +386,10 @@ button {
   margin: 0 auto;
   padding: 0 28px;
   display: grid;
-  grid-template-columns: 184px minmax(0, 1360px);
+  grid-template-columns: minmax(0, 1360px);
+  justify-content: center;
   gap: 24px;
   align-items: start;
-}
-
-.telemetry-rail {
-  padding-top: 28px;
-  padding-bottom: 40px;
-}
-
-.telemetry-rail__sticky {
-  position: sticky;
-  top: calc(var(--nav-h) + 24px);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.rail-card {
-  padding: 14px;
-  border-radius: 11px;
-  background: rgba(10, 12, 14, 0.82);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-}
-
-.rail-card__head {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--ink-faint);
 }
 
 .pulse-dot {
@@ -429,88 +408,6 @@ button {
 @keyframes soft-pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.45; }
-}
-
-.rail-kv {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 4px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-}
-
-.rail-kv__k { color: var(--ink-faint); }
-.rail-kv__v { color: var(--ink-strong); font-weight: 500; }
-.rail-kv__v--emerald { color: var(--emerald-bright); }
-.rail-kv__v--amber { color: var(--amber-bright); }
-
-.rail-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 8px;
-  border-radius: 11px;
-  background: rgba(10, 12, 14, 0.72);
-  border: 1px solid var(--line);
-}
-
-.rail-nav__link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 9px;
-  border-radius: 7px;
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
-  letter-spacing: 0.1em;
-  color: var(--ink-faint);
-  transition: color 0.18s ease, background-color 0.18s ease;
-}
-
-.rail-nav__link:hover {
-  color: var(--ink-strong);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.rail-nav__link.is-active {
-  color: var(--ink-strong);
-  background: rgba(16, 185, 129, 0.14);
-  box-shadow: inset 2px 0 0 var(--emerald-bright);
-}
-
-.rail-nav__num {
-  color: var(--emerald-bright);
-  font-weight: 600;
-}
-
-.rail-shortcut {
-  padding: 11px 13px;
-  border-radius: 10px;
-  background: rgba(245, 158, 11, 0.08);
-  border: 1px solid rgba(251, 191, 36, 0.28);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  transition: border-color 0.2s ease;
-}
-
-.rail-shortcut:hover {
-  border-color: rgba(251, 191, 36, 0.65);
-}
-
-.rail-shortcut__label {
-  font-family: var(--font-mono);
-  font-size: 0.59rem;
-  letter-spacing: 0.12em;
-  color: var(--amber-bright);
-}
-
-.rail-shortcut__val {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--ink);
 }
 
 .studio-main {
@@ -1410,9 +1307,6 @@ button {
     padding: 0 20px;
   }
 
-  .telemetry-rail {
-    display: none;
-  }
 }
 
 @media (max-width: 1120px) {
