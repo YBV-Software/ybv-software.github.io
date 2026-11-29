@@ -1392,6 +1392,19 @@ code {
   color: var(--ink-strong);
 }
 
+.cue-btn--accent {
+  padding: 4px 10px;
+  border-color: rgba(52, 211, 153, 0.36);
+  background: rgba(16, 185, 129, 0.12);
+  color: #86efcd;
+}
+
+.cue-btn--accent:hover {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(52, 211, 153, 0.65);
+  color: #ffffff;
+}
+
 /* ==========================================================================
    Section Headers & Shared Structure
    ========================================================================== */
@@ -1445,8 +1458,189 @@ code {
   font-size: clamp(1.4rem, 2.2vw, 1.9rem);
 }
 
+.section-subtitle {
+  margin: 10px 0 0;
+  max-width: 680px;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+}
+
 .hl-emerald {
   color: var(--emerald-bright);
+}
+
+/* ==========================================================================
+   YBV Software Suite Grid (Balanced Multi-Product Studio Showcase)
+   ========================================================================== */
+
+.suite-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.suite-card {
+  padding: 26px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(16, 18, 26, 0.92), rgba(10, 11, 16, 0.96));
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+
+.suite-card--flagship {
+  grid-column: 1 / -1;
+  border-color: rgba(52, 211, 153, 0.28);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(12, 14, 21, 0.96) 42%, rgba(10, 11, 16, 0.98) 100%);
+}
+
+.suite-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.suite-card__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.suite-app-icon {
+  display: block;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.suite-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.status-pill--live {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #86efcd;
+}
+
+.status-pill--neutral {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--ink-muted);
+}
+
+.suite-card__name {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+  line-height: 1.15;
+}
+
+.suite-card__role {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+}
+
+.suite-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.suite-card__desc {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.suite-card__desc strong {
+  color: var(--ink-strong);
+}
+
+.suite-card__chips {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.suite-card__chips span {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+}
+
+.roadmap-icon--lg {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+
+.roadmap-icon--lg svg {
+  width: 22px;
+  height: 22px;
+}
+
+.ecosystem-visual {
+  padding: 12px 14px 10px;
+  border-radius: 10px;
+  background: var(--bg-well);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.eco-svg {
+  display: block;
+  width: 100%;
+  height: 52px;
+}
+
+.eco-tag {
+  display: block;
+  margin-top: 4px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: #c4b5fd;
+}
+
+.webgen-goal-box {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(116, 170, 255, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.webgen-goal-box__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.webgen-goal-note {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
 }
 
 /* ==========================================================================
@@ -2440,6 +2634,7 @@ code {
   }
 
   .principles-top-grid,
+  .suite-grid,
   .trust-cols {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2483,6 +2678,7 @@ code {
 
   .pipeline-card,
   .principle-card,
+  .suite-card,
   .changelog-card {
     padding: 16px;
   }

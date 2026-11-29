@@ -61,7 +61,7 @@
   }
 
   // =========================================================================
-  // 1. Sync Donation Goal Across Roadmap Strip & Support Popover
+  // 1. Sync Donation Goal Across Suite Card & Support Popover
   // =========================================================================
   function initDonationGoal() {
     const target = Math.max(1, Number(DONATION_GOAL_TARGET_EUR) || 150);
@@ -84,7 +84,7 @@
   }
 
   // =========================================================================
-  // 2. Verify & Install Trust Drawer (SHA-256 + SmartScreen Guide)
+  // 2. Verify & Install Trust Drawer (SHA-256 + SmartScreen Tip)
   // =========================================================================
   function initTrustDrawer() {
     const toggle = document.getElementById("trust-drawer-toggle");
@@ -111,31 +111,31 @@
     const MODES = {
       studio: {
         src: "assets/orpheus-studio-mode.jpg",
-        alt: "Orpheus Studio Mode desktop workspace showing Project bin, Program monitor, local Whisper AI Subtitles, Auto-Cut Silence controls, and multi-track timeline",
-        file: "Studio Mode \u2022 VOD_12h_Session.orph",
-        chip: "STUDIO MODE \u2022 MULTI-TRACK + LOCAL AI",
-        desc: "Real Windows screenshot \u2014 Whisper Large v3 Turbo & Auto-Cut Silence running locally",
+        alt: "Orpheus Studio Mode desktop workspace showing Project bin, Program monitor, local Auto Subtitles, Auto-Cut Silence controls, and multi-track timeline",
+        file: "Studio Mode \u2022 Main_Edit.orph",
+        chip: "FLAGSHIP APP \u2022 ORPHEUS STUDIO MODE",
+        desc: "Real Windows screenshot \u2014 Auto Subtitles & Auto-Cut Silence running locally on your PC",
       },
       creator: {
         src: "assets/orpheus-creator-mode.jpg",
-        alt: "Orpheus Creator Mode showing AI prompt bar, 9:16 Shorts framing, local Whisper subtitles, and bold hooks",
-        file: "Creator Mode \u2022 Shorts_9x16_Workflow.orph",
-        chip: "CREATOR MODE \u2022 9:16 SHORTS & AI PROMPTS",
-        desc: "One-click 9:16 vertical framing, Game Stream layouts, and offline Whisper captions",
+        alt: "Orpheus Creator Mode showing AI prompt bar, smart 9:16 vertical framing, local Auto Subtitles, and bold title hooks",
+        file: "Creator Mode \u2022 Vertical_Clips.orph",
+        chip: "ORPHEUS CREATOR MODE \u2022 9:16 CLIPS & HOOKS",
+        desc: "Convert widescreen videos into vertical clips with local subtitles and title hooks in seconds",
       },
       import: {
         src: "assets/orpheus-import.jpg",
         alt: "Orpheus Media Import screen showing drag-and-drop file dropzone and starter media bin",
-        file: "Media Import \u2022 Drag & Drop Local Footage",
+        file: "Media Import \u2022 Drag & Drop Local Files",
         chip: "MEDIA IMPORT \u2022 INSTANT LOCAL INGEST",
-        desc: "Drop multi-gigabyte MP4, MOV, MKV, WAV, or PNG assets with zero cloud upload",
+        desc: "Drop your MP4, MOV, MKV, WAV, or PNG files straight from disk with zero cloud upload",
       },
       home: {
         src: "assets/orpheus-home.jpg",
         alt: "Orpheus Home Screen showing Creator Mode, Studio Mode, and Recent Projects",
-        file: "Home \u2022 Launch Creator or Studio Workspace",
+        file: "Home \u2022 Pick Creator or Studio Mode",
         chip: "HOME SCREEN \u2022 CREATOR & STUDIO MODES",
-        desc: "Jump straight into Creator Mode for fast Shorts or Studio Mode for full NLE timelines",
+        desc: "Choose Creator Mode for quick social clips or Studio Mode for full multi-track editing",
       },
     };
 
@@ -180,7 +180,7 @@
   }
 
   // =========================================================================
-  // 4. Interactive Scrubbable 12-Hour VOD Timeline Bar
+  // 4. User-Friendly Interactive Timeline Bar (Auto-Cut Silence & Next Cut)
   // =========================================================================
   function initTimelineScrubber() {
     const range = document.getElementById("timeline-scrubber");
@@ -193,7 +193,7 @@
     const silenceBtn = document.getElementById("silence-toggle");
     const savedMetric = document.getElementById("saved-metric");
     const tracksEl = document.getElementById("scrub-tracks");
-    const cueButtons = Array.from(document.querySelectorAll("[data-cue]"));
+    const nextCutBtn = document.getElementById("next-cut-btn");
 
     if (!range || !playhead) {
       return;
@@ -201,25 +201,31 @@
 
     let autoCutEnabled = true;
 
-    // Silence ranges in permille (0..1000 matching CSS percentages 17-26%, 48-59%, 77-85%)
+    // Silent pause spans (matching CSS track percentages 17-26%, 48-59%, 77-85%)
     const SILENCE_SPANS = [
       [170, 260],
       [480, 590],
       [770, 850],
     ];
 
+    // Cut points cycled by "Jump to Next Cut"
+    const CUT_POINTS = [215, 350, 535, 675, 810, 915];
+
     const CAPTIONS = [
-      { max: 170, text: "\u201CWelcome back everyone \u2014 12-hour stream recorded locally in OBS.\u201D" },
-      { max: 260, silence: true, text: "[Dead air detected: -46m 12s AFK pause \u2014 auto-skipped by Rust engine]" },
-      { max: 480, text: "\u201CZero frame drops scrubbing 4 hours deep into a 12h VOD.\u201D" },
-      { max: 590, silence: true, text: "[Dead air detected: -1h 19m queue downtime \u2014 removed automatically]" },
-      { max: 770, text: "\u201COffline Whisper captions aligned frame-accurately with 0ms cloud upload.\u201D" },
-      { max: 850, silence: true, text: "[Dead air detected: -57m break \u2014 trimmed cleanly with 80ms padding]" },
-      { max: 1001, text: "\u201CExport straight to MP4, Premiere/Resolve .xml, VEGAS .edl, or .srt.\u201D" },
+      { max: 170, text: "\u201CWelcome back \u2014 edit YouTube videos, podcasts, or quick clips right on your PC.\u201D" },
+      { max: 260, silence: true, text: "[Silent pause spotted \u2014 automatically trimmed by Auto-Cut Silence]" },
+      { max: 480, text: "\u201CSmooth scrubbing across long edits, podcasts, or quick clips.\u201D" },
+      { max: 590, silence: true, text: "[Long break detected \u2014 removed cleanly with natural breathing room]" },
+      { max: 770, text: "\u201CAuto Subtitles generated locally on your computer with zero internet needed.\u201D" },
+      { max: 850, silence: true, text: "[Quiet gap skipped automatically to keep pacing tight]" },
+      { max: 1001, text: "\u201CReady to export to MP4, Premiere, DaVinci Resolve, VEGAS, or .srt.\u201D" },
     ];
 
+    // Sample 53m 20s timeline duration for readable preview timecodes
+    const SAMPLE_TOTAL_SECONDS = 3200;
+
     function formatTimecode(permille) {
-      const totalSeconds = Math.round((permille / 1000) * 12 * 3600);
+      const totalSeconds = Math.round((permille / 1000) * SAMPLE_TOTAL_SECONDS);
       const hrs = Math.floor(totalSeconds / 3600);
       const mins = Math.floor((totalSeconds % 3600) / 60);
       const secs = totalSeconds % 60;
@@ -230,20 +236,19 @@
     function updateScrubber(val) {
       const num = Math.min(1000, Math.max(0, Number(val) || 0));
       const pct = (num / 10).toFixed(1);
-      // Playhead sits within the track lane (width calc(100% - 48px) starting at 48px)
       playhead.style.left = `calc((100% - 48px) * ${(num / 1000).toFixed(4)})`;
 
       const tc = formatTimecode(num);
       if (tcEl) tcEl.textContent = tc;
-      if (railTcEl) railTcEl.textContent = `${tc}:00`;
+      if (railTcEl) railTcEl.textContent = tc;
 
       const inSilence = SILENCE_SPANS.some(([start, end]) => num >= start && num <= end);
       if (statePill) {
         if (inSilence) {
-          statePill.textContent = autoCutEnabled ? "DEAD AIR CUT" : "SILENCE PAUSE";
+          statePill.textContent = autoCutEnabled ? "PAUSE CUT" : "SILENT PAUSE";
           statePill.classList.add("is-silence");
         } else {
-          statePill.textContent = "SPEECH ACTIVE";
+          statePill.textContent = "SPEAKING";
           statePill.classList.remove("is-silence");
         }
       }
@@ -251,7 +256,7 @@
       const cue = CAPTIONS.find((c) => num <= c.max) || CAPTIONS[CAPTIONS.length - 1];
       if (captionEl) {
         if (cue.silence && !autoCutEnabled) {
-          captionEl.textContent = "[Silent pause preserved \u2014 enable Auto-Cut Silence to trim automatically]";
+          captionEl.textContent = "[Silent pause kept \u2014 turn on Auto-Cut Silence to trim it automatically]";
         } else {
           captionEl.textContent = cue.text;
         }
@@ -277,102 +282,101 @@
           tracksEl.classList.toggle("is-silence-off", !autoCutEnabled);
         }
         if (savedMetric) {
-          savedMetric.textContent = autoCutEnabled ? "-3h 48m dead air" : "0m trimmed (raw VOD)";
+          savedMetric.textContent = autoCutEnabled ? "3 pauses removed" : "All pauses kept";
         }
         if (railCutEl) {
-          railCutEl.textContent = autoCutEnabled ? "SILENCE CUT: ON" : "SILENCE CUT: OFF";
+          railCutEl.textContent = autoCutEnabled ? "AUTO-CUT: ON" : "AUTO-CUT: OFF";
         }
         updateScrubber(range.value);
       });
     }
 
-    cueButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const targetVal = btn.getAttribute("data-cue");
-        if (targetVal !== null) {
-          range.value = targetVal;
-          updateScrubber(targetVal);
-        }
+    if (nextCutBtn) {
+      nextCutBtn.addEventListener("click", () => {
+        const current = Number(range.value) || 0;
+        const next = CUT_POINTS.find((pt) => pt > current + 8) ?? CUT_POINTS[0];
+        range.value = String(next);
+        updateScrubber(next);
       });
-    });
+    }
 
     updateScrubber(range.value);
   }
 
   // =========================================================================
-  // 5. Interactive 03. Interoperable Output Export Pipeline Diagram
+  // 5. Interactive 03. Seamless Export Pipeline Diagram
   // =========================================================================
   function initExportPipeline() {
     const TARGETS = {
       xml: {
-        filename: "vod_cut_sequence.xml",
-        spec: "XMEML v4 \u2022 NON-DESTRUCTIVE TIMELINE",
+        filename: "my_video_cuts.xml",
+        spec: "PREMIERE PRO & DAVINCI RESOLVE",
         title: "Premiere Pro & DaVinci Resolve (.xml)",
-        desc: "Import your entire silence-trimmed timeline directly into Adobe Premiere Pro or DaVinci Resolve without re-encoding your original 12-hour recording.",
+        desc: "Open your cut timeline directly in Premiere or Resolve with all cuts intact—no need to re-render or duplicate your original video files.",
         snippet: `<xmeml version="4">
-  <sequence id="orpheus-vod-01">
-    <name>VOD_12h_AutoCut</name>
+  <sequence id="orpheus-edit-01">
+    <name>Main_Video_AutoCut</name>
     <rate><timebase>60</timebase></rate>
     <clipitem id="clip-001">
-      <start>0</start><end>14820</end> <!-- dead air removed -->
+      <start>0</start><end>14820</end> <!-- silent pauses removed -->
     </clipitem>
   </sequence>
 </xmeml>`,
         steps: [
-          "Run Auto-Cut Silence & Whisper captions inside Orpheus.",
-          "Export sequence as <code>.xml</code> (xmeml v4) in under a second.",
-          "Open Premiere Pro or Resolve \u2192 <strong>File \u2192 Import</strong> to resume grading or VFX.",
+          "Use Auto-Cut Silence and Auto Subtitles inside Orpheus.",
+          "Click <strong>Export \u2192 Premiere / Resolve (.xml)</strong> to save in under a second.",
+          "Import the <code>.xml</code> file in Premiere Pro or Resolve to continue polishing.",
         ],
       },
       edl: {
-        filename: "vod_cut_sequence.edl",
-        spec: "CMX 3600 \u2022 FRAME-ACCURATE EDIT LIST",
+        filename: "my_video_cuts.edl",
+        spec: "VEGAS PRO EDIT LIST",
         title: "VEGAS Pro (.edl)",
-        desc: "Standard CMX 3600 edit decision list with exact timecode cut points, engineered for clean handoff into VEGAS Pro and broadcast finishing tools.",
-        snippet: `TITLE: ORPHEUS_VOD_12H_CUT
+        desc: "Transfer your timeline edits cleanly into VEGAS Pro in one click with exact cut points linked straight to your original footage.",
+        snippet: `TITLE: ORPHEUS_TIMELINE_CUTS
 FCM: NON-DROP FRAME
 
-001  AX       V     C        00:00:00:00 00:14:22:12 00:00:00:00 00:14:22:12
-* FROM CLIP NAME: STREAM_VOD_RAW.MP4
-002  AX       V     C        00:21:08:04 00:48:15:20 00:14:22:12 00:41:29:28`,
+001  AX       V     C        00:00:00:00 00:08:14:12 00:00:00:00 00:08:14:12
+* FROM CLIP NAME: RECORDING_MAIN.MP4
+002  AX       V     C        00:09:02:04 00:21:45:20 00:08:14:12 00:20:57:28`,
         steps: [
-          "Trim dead air and mark highlight ranges on the Orpheus timeline.",
-          "Choose <strong>Export \u2192 VEGAS Pro (.edl)</strong> for an instant CMX 3600 list.",
-          "Open VEGAS Pro \u2192 <strong>File \u2192 Open</strong> and point directly to your raw VOD media.",
+          "Trim pauses and arrange your clips on the Orpheus timeline.",
+          "Click <strong>Export \u2192 VEGAS Pro (.edl)</strong> to generate a clean edit list.",
+          "Open VEGAS Pro \u2192 <strong>File \u2192 Open</strong> and keep editing seamlessly.",
         ],
       },
       srt: {
-        filename: "whisper_captions.srt",
-        spec: "SUBRIP UTF-8 \u2022 OFFLINE WHISPER ASR",
-        title: "Universal Subtitles (.srt)",
-        desc: "Frame-accurate captions generated locally via Whisper (GPU or CPU). Ready for YouTube uploads, Premiere/Resolve caption tracks, or burned-in Shorts.",
+        filename: "auto_subtitles.srt",
+        spec: "UNIVERSAL SUBTITLES",
+        title: "Subtitles (.srt)",
+        desc: "Ready-to-use subtitle files generated locally from your audio—perfect for YouTube uploads, podcasts, social clips, or any video player.",
         snippet: `1
 00:00:04,200 --> 00:00:07,850
-Welcome back — twelve-hour VOD loaded in Rust.
+Welcome back — everything here runs locally on your PC.
 
 2
 00:00:07,920 --> 00:00:11,400
-Every dead-air pause cut automatically, 100% offline.`,
+Silent pauses removed and captions timed automatically.`,
         steps: [
-          "Pick Whisper model & language once — stored locally on disk.",
-          "Generate Bold Pop-In, Reels, or Standard sentence captions offline.",
-          "Export <code>.srt</code> for YouTube, DaVinci Resolve, Premiere Pro, or VLC.",
+          "Pick your language and caption style in the Auto Subtitles panel.",
+          "Generate accurate captions locally—no cloud upload or character limits.",
+          "Save as <code>.srt</code> for YouTube, Premiere Pro, Resolve, or social platforms.",
         ],
       },
       mp4: {
-        filename: "VOD_Highlights_1080p60.mp4",
-        spec: "H.264 / HEVC \u2022 ZERO WATERMARKS",
-        title: "Direct Render (.mp4)",
-        desc: "Skip external NLEs completely when you just need a fast, clean upload-ready MP4 with color grading, transitions, and burned-in captions.",
-        snippet: `ORPHEUS NATIVE RENDER PIPELINE
-Codec:      H.264 / HEVC (Hardware Accelerated)
-Resolution: 1920x1080 @ 60fps  |  9:16 Vertical Shorts
-Audio:      AAC-LC 48 kHz Stereo
-Watermarks: None (0%)  |  Cloud Uploads: 0 bytes`,
+        filename: "Final_Video_1080p60.mp4",
+        spec: "DIRECT VIDEO EXPORT",
+        title: "Direct Video (.mp4)",
+        desc: "Fast, hardware-accelerated video export ready for upload—with zero watermarks, clean color grading, and optional burned-in captions.",
+        snippet: `ORPHEUS DIRECT VIDEO EXPORT
+Format:     MP4 (Hardware-Accelerated H.264 / HEVC)
+Layouts:    16:9 Widescreen  |  9:16 Vertical Clips
+Audio:      Clean Stereo AAC
+Watermarks: None  |  Uploads Required: None`,
         steps: [
-          "Finish cuts, 9:16 Smart Reframing, color grading, and captions in Orpheus.",
-          "Click <strong>Export</strong> and pick MP4 quality preset (H.264 / HEVC).",
-          "Save locally at full hardware speed — ready to upload immediately.",
+          "Finish cuts, 9:16 vertical framing, colors, and captions in Orpheus.",
+          "Click <strong>Export</strong> and pick your preferred MP4 quality.",
+          "Render right on your PC at full hardware speed, ready to share.",
         ],
       },
     };
@@ -422,7 +426,7 @@ Watermarks: None (0%)  |  Cloud Uploads: 0 bytes`,
   }
 
   // =========================================================================
-  // 6. Support YBV Popover (Triggered from Roadmap Strip & Footer)
+  // 6. Support YBV Popover (Triggered from Suite Card & Footer)
   // =========================================================================
   function initSupportPopover() {
     const popover = document.getElementById("donations-popover");
@@ -454,7 +458,6 @@ Watermarks: None (0%)  |  Cloud Uploads: 0 bytes`,
         left = window.innerWidth - popWidth - margin;
       }
 
-      // Open upward if not enough space below trigger (typical for footer / bottom roadmap)
       const spaceBelow = window.innerHeight - rect.bottom;
       let top;
       if (spaceBelow >= popHeight + 16) {
@@ -490,7 +493,7 @@ Watermarks: None (0%)  |  Cloud Uploads: 0 bytes`,
       popover.classList.remove("is-open");
       triggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
 
-      const delay = prefersReducedMotion ? 0 : 200;
+      const delay = prefersReducedMotion ? 0 : 180;
       hideTimer = window.setTimeout(() => {
         if (!isOpen) {
           popover.hidden = true;
