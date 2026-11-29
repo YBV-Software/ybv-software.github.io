@@ -61,7 +61,7 @@
   }
 
   // =========================================================================
-  // 1. Sync Donation Goal Across Suite Card & Support Popover
+  // 1. Sync Donation Goal Across Roadmap Section & Support Popover
   // =========================================================================
   function initDonationGoal() {
     const target = Math.max(1, Number(DONATION_GOAL_TARGET_EUR) || 150);
@@ -84,28 +84,7 @@
   }
 
   // =========================================================================
-  // 2. Verify & Install Trust Drawer (SHA-256 + SmartScreen Tip)
-  // =========================================================================
-  function initTrustDrawer() {
-    const toggle = document.getElementById("trust-drawer-toggle");
-    const panel = document.getElementById("trust-drawer-panel");
-    const copySha = document.getElementById("copy-sha256-btn");
-
-    wireCopyButton(copySha, "Copy SHA-256", "Copied!");
-
-    if (!toggle || !panel) {
-      return;
-    }
-
-    toggle.addEventListener("click", () => {
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      panel.hidden = expanded;
-    });
-  }
-
-  // =========================================================================
-  // 3. Interactive Orpheus App Window (Real Screenshot Mode Tabs)
+  // 2. Interactive Flagship App Preview Window (Preloaded Real Screenshots)
   // =========================================================================
   function initAppWindowTabs() {
     const MODES = {
@@ -114,7 +93,7 @@
         alt: "Orpheus Studio Mode desktop workspace showing Project bin, Program monitor, local Auto Subtitles, Auto-Cut Silence controls, and multi-track timeline",
         file: "Studio Mode \u2022 Main_Edit.orph",
         chip: "FLAGSHIP APP \u2022 ORPHEUS STUDIO MODE",
-        desc: "Real Windows screenshot \u2014 Auto Subtitles & Auto-Cut Silence running locally on your PC",
+        desc: "Real Windows screenshot \u2014 Auto Subtitles & Auto-Cut Silence running locally",
       },
       creator: {
         src: "assets/orpheus-creator-mode.jpg",
@@ -138,6 +117,12 @@
         desc: "Choose Creator Mode for quick social clips or Studio Mode for full multi-track editing",
       },
     };
+
+    // Preload all workspace mode screenshots for instantaneous zero-flicker switching
+    Object.values(MODES).forEach((m) => {
+      const preload = new Image();
+      preload.src = m.src;
+    });
 
     const tabs = Array.from(document.querySelectorAll("[data-mode]"));
     const img = document.getElementById("app-stage-img");
@@ -180,14 +165,12 @@
   }
 
   // =========================================================================
-  // 4. User-Friendly Interactive Timeline Bar (Auto-Cut Silence & Next Cut)
+  // 3. User-Friendly Interactive Timeline Preview
   // =========================================================================
   function initTimelineScrubber() {
     const range = document.getElementById("timeline-scrubber");
     const playhead = document.getElementById("scrub-playhead");
     const tcEl = document.getElementById("scrubber-timecode");
-    const railTcEl = document.getElementById("rail-timecode");
-    const railCutEl = document.getElementById("rail-cut-status");
     const statePill = document.getElementById("scrubber-state-pill");
     const captionEl = document.getElementById("live-caption-text");
     const silenceBtn = document.getElementById("silence-toggle");
@@ -201,14 +184,12 @@
 
     let autoCutEnabled = true;
 
-    // Silent pause spans (matching CSS track percentages 17-26%, 48-59%, 77-85%)
     const SILENCE_SPANS = [
       [170, 260],
       [480, 590],
       [770, 850],
     ];
 
-    // Cut points cycled by "Jump to Next Cut"
     const CUT_POINTS = [215, 350, 535, 675, 810, 915];
 
     const CAPTIONS = [
@@ -221,7 +202,6 @@
       { max: 1001, text: "\u201CReady to export to MP4, Premiere, DaVinci Resolve, VEGAS, or .srt.\u201D" },
     ];
 
-    // Sample 53m 20s timeline duration for readable preview timecodes
     const SAMPLE_TOTAL_SECONDS = 3200;
 
     function formatTimecode(permille) {
@@ -240,7 +220,6 @@
 
       const tc = formatTimecode(num);
       if (tcEl) tcEl.textContent = tc;
-      if (railTcEl) railTcEl.textContent = tc;
 
       const inSilence = SILENCE_SPANS.some(([start, end]) => num >= start && num <= end);
       if (statePill) {
@@ -284,9 +263,6 @@
         if (savedMetric) {
           savedMetric.textContent = autoCutEnabled ? "3 pauses removed" : "All pauses kept";
         }
-        if (railCutEl) {
-          railCutEl.textContent = autoCutEnabled ? "AUTO-CUT: ON" : "AUTO-CUT: OFF";
-        }
         updateScrubber(range.value);
       });
     }
@@ -304,129 +280,7 @@
   }
 
   // =========================================================================
-  // 5. Interactive 03. Seamless Export Pipeline Diagram
-  // =========================================================================
-  function initExportPipeline() {
-    const TARGETS = {
-      xml: {
-        filename: "my_video_cuts.xml",
-        spec: "PREMIERE PRO & DAVINCI RESOLVE",
-        title: "Premiere Pro & DaVinci Resolve (.xml)",
-        desc: "Open your cut timeline directly in Premiere or Resolve with all cuts intact—no need to re-render or duplicate your original video files.",
-        snippet: `<xmeml version="4">
-  <sequence id="orpheus-edit-01">
-    <name>Main_Video_AutoCut</name>
-    <rate><timebase>60</timebase></rate>
-    <clipitem id="clip-001">
-      <start>0</start><end>14820</end> <!-- silent pauses removed -->
-    </clipitem>
-  </sequence>
-</xmeml>`,
-        steps: [
-          "Use Auto-Cut Silence and Auto Subtitles inside Orpheus.",
-          "Click <strong>Export \u2192 Premiere / Resolve (.xml)</strong> to save in under a second.",
-          "Import the <code>.xml</code> file in Premiere Pro or Resolve to continue polishing.",
-        ],
-      },
-      edl: {
-        filename: "my_video_cuts.edl",
-        spec: "VEGAS PRO EDIT LIST",
-        title: "VEGAS Pro (.edl)",
-        desc: "Transfer your timeline edits cleanly into VEGAS Pro in one click with exact cut points linked straight to your original footage.",
-        snippet: `TITLE: ORPHEUS_TIMELINE_CUTS
-FCM: NON-DROP FRAME
-
-001  AX       V     C        00:00:00:00 00:08:14:12 00:00:00:00 00:08:14:12
-* FROM CLIP NAME: RECORDING_MAIN.MP4
-002  AX       V     C        00:09:02:04 00:21:45:20 00:08:14:12 00:20:57:28`,
-        steps: [
-          "Trim pauses and arrange your clips on the Orpheus timeline.",
-          "Click <strong>Export \u2192 VEGAS Pro (.edl)</strong> to generate a clean edit list.",
-          "Open VEGAS Pro \u2192 <strong>File \u2192 Open</strong> and keep editing seamlessly.",
-        ],
-      },
-      srt: {
-        filename: "auto_subtitles.srt",
-        spec: "UNIVERSAL SUBTITLES",
-        title: "Subtitles (.srt)",
-        desc: "Ready-to-use subtitle files generated locally from your audio—perfect for YouTube uploads, podcasts, social clips, or any video player.",
-        snippet: `1
-00:00:04,200 --> 00:00:07,850
-Welcome back — everything here runs locally on your PC.
-
-2
-00:00:07,920 --> 00:00:11,400
-Silent pauses removed and captions timed automatically.`,
-        steps: [
-          "Pick your language and caption style in the Auto Subtitles panel.",
-          "Generate accurate captions locally—no cloud upload or character limits.",
-          "Save as <code>.srt</code> for YouTube, Premiere Pro, Resolve, or social platforms.",
-        ],
-      },
-      mp4: {
-        filename: "Final_Video_1080p60.mp4",
-        spec: "DIRECT VIDEO EXPORT",
-        title: "Direct Video (.mp4)",
-        desc: "Fast, hardware-accelerated video export ready for upload—with zero watermarks, clean color grading, and optional burned-in captions.",
-        snippet: `ORPHEUS DIRECT VIDEO EXPORT
-Format:     MP4 (Hardware-Accelerated H.264 / HEVC)
-Layouts:    16:9 Widescreen  |  9:16 Vertical Clips
-Audio:      Clean Stereo AAC
-Watermarks: None  |  Uploads Required: None`,
-        steps: [
-          "Finish cuts, 9:16 vertical framing, colors, and captions in Orpheus.",
-          "Click <strong>Export</strong> and pick your preferred MP4 quality.",
-          "Render right on your PC at full hardware speed, ready to share.",
-        ],
-      },
-    };
-
-    const buttons = Array.from(document.querySelectorAll("[data-export]"));
-    const panel = document.getElementById("pipeline-inspector");
-    const filenameEl = document.getElementById("inspector-filename");
-    const specEl = document.getElementById("inspector-spec");
-    const snippetEl = document.getElementById("inspector-snippet");
-    const titleEl = document.getElementById("inspector-title");
-    const descEl = document.getElementById("inspector-desc");
-    const stepsEl = document.getElementById("inspector-steps");
-
-    if (!buttons.length || !panel) {
-      return;
-    }
-
-    function selectExport(key) {
-      const cfg = TARGETS[key];
-      if (!cfg) {
-        return;
-      }
-      buttons.forEach((btn) => {
-        const active = btn.getAttribute("data-export") === key;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-selected", String(active));
-        if (active) {
-          panel.setAttribute("aria-labelledby", btn.id);
-        }
-      });
-
-      if (filenameEl) filenameEl.textContent = cfg.filename;
-      if (specEl) specEl.textContent = cfg.spec;
-      if (snippetEl) snippetEl.textContent = cfg.snippet;
-      if (titleEl) titleEl.textContent = cfg.title;
-      if (descEl) descEl.textContent = cfg.desc;
-      if (stepsEl) {
-        stepsEl.innerHTML = cfg.steps.map((s) => `<li>${s}</li>`).join("");
-      }
-    }
-
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectExport(btn.getAttribute("data-export"));
-      });
-    });
-  }
-
-  // =========================================================================
-  // 6. Support YBV Popover (Triggered from Suite Card & Footer)
+  // 4. Support YBV Popover (Triggered from Roadmap Section & Footer)
   // =========================================================================
   function initSupportPopover() {
     const popover = document.getElementById("donations-popover");
@@ -544,7 +398,7 @@ Watermarks: None  |  Uploads Required: None`,
   }
 
   // =========================================================================
-  // 7. Interactive Mouse-Tracking Spotlight Surfaces (rAF throttled)
+  // 5. Interactive Mouse-Tracking Spotlight Surfaces
   // =========================================================================
   function initSpotlights() {
     const els = Array.from(document.querySelectorAll("[data-spotlight]"));
@@ -576,7 +430,7 @@ Watermarks: None  |  Uploads Required: None`,
   }
 
   // =========================================================================
-  // 8. Left Telemetry Rail Active Section Tracking
+  // 6. Left Studio Rail Section Tracking
   // =========================================================================
   function initRailScrollSpy() {
     const links = Array.from(document.querySelectorAll("[data-section-link]"));
@@ -584,9 +438,8 @@ Watermarks: None  |  Uploads Required: None`,
       return;
     }
 
-    const sectionIds = links.map((l) => l.getAttribute("data-section-link"));
-    const targets = sectionIds
-      .map((id) => document.getElementById(id))
+    const targets = links
+      .map((l) => document.getElementById(l.getAttribute("data-section-link")))
       .filter(Boolean);
 
     if (!targets.length) {
@@ -615,10 +468,8 @@ Watermarks: None  |  Uploads Required: None`,
   // Bootstrap
   // =========================================================================
   initDonationGoal();
-  initTrustDrawer();
   initAppWindowTabs();
   initTimelineScrubber();
-  initExportPipeline();
   initSupportPopover();
   initSpotlights();
   initRailScrollSpy();
