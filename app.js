@@ -61,7 +61,7 @@
   }
 
   // =========================================================================
-  // 1. Sync Donation Goal Across Roadmap Card & Support Popover
+  // 1. Sync Donation Goal Across Suite & Support Popover
   // =========================================================================
   function initDonationGoal() {
     const target = Math.max(1, Number(DONATION_GOAL_TARGET_EUR) || 150);
@@ -84,7 +84,38 @@
   }
 
   // =========================================================================
-  // 2. Support YBV Popover (Triggered from Roadmap Card & Footer)
+  // 2. Hero Interactive YBV Project Switcher (Orpheus / Apollo / WebGen)
+  // =========================================================================
+  function initProjectSwitcher() {
+    const tabs = Array.from(document.querySelectorAll("[data-project]"));
+    const panels = Array.from(document.querySelectorAll("[data-project-panel]"));
+
+    if (!tabs.length || !panels.length) {
+      return;
+    }
+
+    function activateProject(key) {
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute("data-project") === key;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+
+      panels.forEach((panel) => {
+        const active = panel.getAttribute("data-project-panel") === key;
+        panel.hidden = !active;
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activateProject(tab.getAttribute("data-project"));
+      });
+    });
+  }
+
+  // =========================================================================
+  // 3. Support YBV Popover (Triggered from Project Switcher, Suite & Footer)
   // =========================================================================
   function initSupportPopover() {
     const popover = document.getElementById("donations-popover");
@@ -202,7 +233,7 @@
   }
 
   // =========================================================================
-  // 3. Interactive Cursor-Tracking HUD Spotlight Surfaces
+  // 4. Interactive Mouse-Tracking Spotlight Surfaces
   // =========================================================================
   function initSpotlights() {
     const els = Array.from(document.querySelectorAll("[data-spotlight]"));
@@ -234,89 +265,46 @@
   }
 
   // =========================================================================
-  // 4. Wide-Desktop HUD Coordinate Rails & Active Section ScrollSpy
+  // 5. Left Studio Rail ScrollSpy
   // =========================================================================
-  function initHudTelemetry() {
-    const scrollEl = document.getElementById("hud-scroll-y");
-    const viewportEl = document.getElementById("hud-viewport");
-    const activeSecEl = document.getElementById("hud-active-sec");
-    const railLinks = Array.from(document.querySelectorAll("[data-section-link]"));
-    const navLinks = Array.from(document.querySelectorAll("[data-nav-link]"));
-
-    const SECTION_LABELS = {
-      hero: "HERO",
-      projects: "PROJECTS",
-      principles: "PRINCIPLES",
-      faq: "FAQ",
-    };
-
-    function setActiveSection(id) {
-      railLinks.forEach((link) => {
-        link.classList.toggle("is-active", link.getAttribute("data-section-link") === id);
-      });
-      navLinks.forEach((link) => {
-        link.classList.toggle("is-active", link.getAttribute("data-nav-link") === id);
-      });
-      if (activeSecEl && SECTION_LABELS[id]) {
-        activeSecEl.textContent = SECTION_LABELS[id];
-      }
+  function initRailScrollSpy() {
+    const links = Array.from(document.querySelectorAll("[data-section-link]"));
+    if (!links.length || !("IntersectionObserver" in window)) {
+      return;
     }
 
-    function updateViewport() {
-      if (viewportEl) {
-        viewportEl.textContent = `${window.innerWidth}\u00D7${window.innerHeight}`;
-      }
+    const targets = links
+      .map((l) => document.getElementById(l.getAttribute("data-section-link")))
+      .filter(Boolean);
+
+    if (!targets.length) {
+      return;
     }
 
-    let scrollRaf = null;
-    function updateScrollReadout() {
-      scrollRaf = null;
-      const y = Math.max(0, Math.round(window.scrollY));
-      if (scrollEl) {
-        scrollEl.textContent = `Y:${String(y).padStart(4, "0")}`;
-      }
-      if (y < 100) {
-        setActiveSection("hero");
-      }
-    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            return;
+          }
+          const activeId = entry.target.id;
+          links.forEach((link) => {
+            link.classList.toggle("is-active", link.getAttribute("data-section-link") === activeId);
+          });
+        });
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0.01 }
+    );
 
-    updateViewport();
-    updateScrollReadout();
-
-    window.addEventListener("resize", updateViewport, { passive: true });
-    window.addEventListener("scroll", () => {
-      if (scrollRaf === null) {
-        scrollRaf = window.requestAnimationFrame(updateScrollReadout);
-      }
-    }, { passive: true });
-
-    if ("IntersectionObserver" in window) {
-      const targets = Object.keys(SECTION_LABELS)
-        .map((id) => document.getElementById(id))
-        .filter(Boolean);
-
-      if (targets.length) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                setActiveSection(entry.target.id);
-              }
-            });
-          },
-          { rootMargin: "-28% 0px -56% 0px", threshold: 0.01 }
-        );
-
-        targets.forEach((target) => observer.observe(target));
-      }
-    }
+    targets.forEach((target) => observer.observe(target));
   }
 
   // =========================================================================
   // Bootstrap
   // =========================================================================
   initDonationGoal();
+  initProjectSwitcher();
   initSupportPopover();
   initSpotlights();
-  initHudTelemetry();
+  initRailScrollSpy();
 })();

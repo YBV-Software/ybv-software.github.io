@@ -190,7 +190,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap"
     rel="stylesheet"
   >
   <link rel="stylesheet" href="styles.css">
@@ -198,543 +198,571 @@
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Multi-Layered Atmospheric Nebula, Grid, Scanline & Grain Backdrop -->
+  <!-- Ambient Field (Emerald #10b981 + Warm Amber #f59e0b Studio Identity) -->
   <div class="ambient-field" aria-hidden="true">
-    <div class="ambient-bloom ambient-bloom--cyan"></div>
-    <div class="ambient-bloom ambient-bloom--indigo"></div>
-    <div class="ambient-bloom ambient-bloom--deep"></div>
+    <div class="ambient-bloom ambient-bloom--emerald"></div>
+    <div class="ambient-bloom ambient-bloom--amber"></div>
+    <div class="ambient-bloom ambient-bloom--emerald-deep"></div>
     <div class="perspective-grid"></div>
-    <div class="ambient-scanlines"></div>
     <div class="ambient-grain"></div>
   </div>
 
-  <!-- Wide-Desktop Floating HUD Margin Coordinate Rails (2K / 27-inch) -->
-  <aside class="hud-rail hud-rail--left" aria-hidden="true">
-    <div class="hud-rail__reticle">+</div>
-    <div class="hud-rail__stack">
-      <span class="hud-rail__tag">YBV.HUB</span>
-      <span class="hud-rail__line"></span>
-      <a href="#top" class="hud-rail__tick is-active" data-section-link="hero">00 // CMD</a>
-      <a href="#projects" class="hud-rail__tick" data-section-link="projects">01 // MODS</a>
-      <a href="#principles" class="hud-rail__tick" data-section-link="principles">02 // ARCH</a>
-      <a href="#faq" class="hud-rail__tick" data-section-link="faq">03 // FAQ</a>
-      <span class="hud-rail__line"></span>
-      <span class="hud-rail__coord" id="hud-scroll-y">Y:0000</span>
-    </div>
-    <div class="hud-rail__reticle">+</div>
-  </aside>
+  <!-- Top Navigation Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a href="#top" class="studio-brand" aria-label="YBV Software Studio Hub Home">
+        <span class="studio-brand__mark">YBV</span>
+        <span class="studio-brand__name">Software</span>
+        <span class="studio-brand__divider" aria-hidden="true">/</span>
+        <span class="studio-brand__product">STUDIO HUB</span>
+      </a>
 
-  <aside class="hud-rail hud-rail--right" aria-hidden="true">
-    <div class="hud-rail__reticle">+</div>
-    <div class="hud-rail__stack">
-      <span class="hud-rail__tag">TELEMETRY</span>
-      <span class="hud-rail__line"></span>
-      <span class="hud-rail__readout">
-        <span class="hud-rail__k">SEC</span>
-        <span class="hud-rail__v" id="hud-active-sec">HERO</span>
-      </span>
-      <span class="hud-rail__readout">
-        <span class="hud-rail__k">RES</span>
-        <span class="hud-rail__v" id="hud-viewport">2560×1440</span>
-      </span>
-      <span class="hud-rail__readout">
-        <span class="hud-rail__k">NET</span>
-        <span class="hud-rail__v">LOCAL_ONLY</span>
-      </span>
-      <span class="hud-rail__line"></span>
-      <span class="hud-rail__coord">WIN64 // RUST</span>
-    </div>
-    <div class="hud-rail__reticle">+</div>
-  </aside>
-
-  <!-- Minimal High-Tech Top Navigation -->
-  <header class="site-header">
-    <div class="site-header__inner">
-      <div class="brand-group">
-        <a href="#top" class="brand" aria-label="YBV Software Home">
-          <svg class="brand__logo" viewBox="0 0 64 64" width="26" height="26" fill="none" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="#f4f4f5"/>
-            <text
-              x="32"
-              y="33"
-              text-anchor="middle"
-              dominant-baseline="central"
-              font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-              font-size="23"
-              font-weight="700"
-              fill="#050507"
-            >YBV</text>
-          </svg>
-          <span class="brand__wordmark">YBV Software</span>
-        </a>
-        <span class="brand__hud-tag" aria-hidden="true">STUDIO_HUB // WIN64</span>
-      </div>
-
-      <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="#projects" class="site-nav__link" data-nav-link="projects">Projects</a>
-        <a href="#principles" class="site-nav__link" data-nav-link="principles">Principles</a>
-        <a
-          href="https://github.com/YBV-Software"
-          class="site-nav__link"
-          target="_blank"
-          rel="noopener noreferrer"
-        >GitHub</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main-content" class="page">
-    <!-- ===============================================================
-         HERO: Studio Command HUD Container (Stacked Vertical Flow)
-         =============================================================== -->
-    <section class="hero" id="hero" aria-labelledby="hero-heading">
-      <div class="col-showcase">
-        <div class="hero-hud hud-panel" data-spotlight>
-          <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
-          <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
-          <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
-          <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
-
-          <div class="hero-hud__sysbar">
-            <div class="sys-status">
-              <span class="pulse-dot pulse-dot--cyan" aria-hidden="true"></span>
-              <span>SYS.STATUS // ONLINE • RUST_NATIVE • ZERO_TELEMETRY • WIN64</span>
-            </div>
-            <span class="sys-node" aria-hidden="true">HUD_00 // YBV_STUDIO</span>
-          </div>
-
-          <div class="hero-hud__body">
-            <p class="eyebrow">
-              <span class="eyebrow__bracket" aria-hidden="true">[</span>
-              <span>INDEPENDENT WINDOWS SOFTWARE STUDIO</span>
-              <span class="eyebrow__bracket" aria-hidden="true">]</span>
-            </p>
-
-            <h1 class="hero__title" id="hero-heading">
-              Native desktop software built for
-              <span class="hero__accent">speed, privacy, and local AI.</span>
-            </h1>
-
-            <p class="hero__lead">
-              YBV Software engineers compact, Rust-powered Windows applications that run entirely on your own hardware without cloud uploads or accounts. Every tool is crafted for offline-first creative work—free from telemetry, bloat, and recurring subscriptions.
-            </p>
-
-            <div class="hero__actions">
-              <a href="#projects" class="pill-link pill-link--primary">
-                <span>Explore Projects</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-              <a
-                href="https://github.com/YBV-Software"
-                class="pill-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>GitHub @YBV-Software</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Compact Horizontal Studio Telemetry Strip -->
-          <div class="telemetry-strip" aria-label="Live studio telemetry">
-            <div class="telemetry-cell">
-              <span class="telemetry-cell__key">ACTIVE_BUILDS</span>
-              <span class="telemetry-cell__val telemetry-cell__val--cyan">03</span>
-            </div>
-            <div class="telemetry-cell">
-              <span class="telemetry-cell__key">LATEST_RELEASE</span>
-              <span class="telemetry-cell__val">ORPHEUS v1.0.13</span>
-            </div>
-            <div class="telemetry-cell">
-              <span class="telemetry-cell__key">TELEMETRY</span>
-              <span class="telemetry-cell__val telemetry-cell__val--cyan">0 BYTES</span>
-            </div>
-            <div class="telemetry-cell">
-              <span class="telemetry-cell__key">CLOUD_LOCKIN</span>
-              <span class="telemetry-cell__val telemetry-cell__val--indigo">NONE</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="divider-wrap" aria-hidden="true"><hr class="hairline"></div>
-
-    <!-- ===============================================================
-         SECTION 01: STACKED SCI-FI PRODUCT MODULES
-         =============================================================== -->
-    <section class="section" id="projects" aria-labelledby="projects-heading">
-      <div class="col-narrative section-header">
-        <p class="section-label">
-          <span class="hud-index">01</span>
-          <span class="hud-sep" aria-hidden="true">//</span>
-          <span>PROJECTS_REGISTRY</span>
-        </p>
-        <h2 class="section-title" id="projects-heading">Focused tools. One local-first foundation.</h2>
-        <p class="section-intro">
-          Three applications engineered to respect your hardware, your files, and your time.
-        </p>
-      </div>
-
-      <div class="col-showcase product-stack">
-        <!-- 01 / Orpheus (Featured Flagship Module) -->
-        <article class="product-card product-card--featured hud-panel" id="orpheus" data-spotlight>
-          <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
-          <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
-          <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
-          <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
-
-          <div class="product-card__meta">
-            <div class="product-card__index">
-              <span class="mod-id mod-id--cyan">MOD_01 // VIDEO_ENGINE</span>
-              <span class="mono-ver">v1.0.13</span>
-              <span class="mono-phase">BUILD: STABLE_X64</span>
-            </div>
-            <span class="status-badge status-badge--released">RELEASED</span>
-          </div>
-
-          <div class="product-card__body">
-            <h3 class="product-card__title">Orpheus</h3>
-            <p class="product-card__subtitle">Free, watermark-free Rust video editor with local Whisper AI.</p>
-            <p class="product-card__desc">
-              Built natively for Windows 10 and 11 (64-bit), Orpheus pairs GPU-accelerated multi-track editing and color grading in Studio Mode with fast automatic silence removal and smart 9:16 vertical reframing in Creator Mode. Offline Whisper speech-to-text subtitles run directly on your GPU or CPU after a one-time local model download, exporting clean MP4 (H.264/HEVC) with burned-in or <code>.srt</code> captions—plus optional Premiere/Resolve <code>.xml</code> and VEGAS <code>.edl</code> timelines.
-            </p>
-
-            <ul class="spec-matrix" aria-label="Orpheus technical specifications">
-              <li class="spec-chip spec-chip--cyan">RUST + WGPU</li>
-              <li class="spec-chip spec-chip--cyan">WHISPER LOCAL AI</li>
-              <li class="spec-chip">39.05 MB</li>
-              <li class="spec-chip">H.264 / HEVC GPU</li>
-              <li class="spec-chip">XML / EDL</li>
-              <li class="spec-chip spec-chip--cyan">NO WATERMARK</li>
-            </ul>
-          </div>
-
-          <figure class="product-preview">
-            <div class="product-preview__frame">
-              <div class="preview-chrome" aria-hidden="true">
-                <div class="preview-chrome__left">
-                  <span class="preview-dot preview-dot--cyan"></span>
-                  <span>VIEWPORT // ORPHEUS_STUDIO_MODE.ORPH</span>
-                </div>
-                <span class="preview-chrome__right">1024×625 • WIN64 • LOCAL_GPU</span>
-              </div>
-              <div class="preview-stage">
-                <img
-                  src="assets/orpheus-studio-mode.jpg"
-                  alt="Orpheus v1.0.13 Studio Mode showing multi-track timeline, local Auto Subtitles, and Auto-Cut Silence"
-                  width="1024"
-                  height="625"
-                  fetchpriority="high"
-                  decoding="async"
-                  class="product-preview__img"
-                >
-                <div class="preview-overlay" aria-hidden="true">
-                  <span class="preview-overlay__chip">STUDIO MODE • MULTI-TRACK + LOCAL AI</span>
-                  <span class="preview-overlay__meta">AUTO-CUT SILENCE • OFFLINE WHISPER</span>
-                </div>
-              </div>
-            </div>
-            <figcaption class="product-preview__caption">
-              Orpheus v1.0.13 — Studio Mode with multi-track timeline, local Whisper captions, and Auto-Cut Silence.
-            </figcaption>
-          </figure>
-
-          <div class="product-card__actions">
-            <a
-              href="https://ybv-software.github.io/Orpheus/"
-              class="btn btn--primary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Open Orpheus Page</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              href="https://github.com/YBV-Software/Orpheus/releases/latest"
-              class="btn btn--secondary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Download v1.0.13</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- 02 / Apollo (In Development Module) -->
-        <article class="product-card hud-panel" id="apollo" data-spotlight>
-          <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
-          <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
-          <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
-          <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
-
-          <div class="product-card__meta">
-            <div class="product-card__index">
-              <span class="mod-id mod-id--indigo">MOD_02 // IMAGE_ENGINE</span>
-              <span class="mono-phase">PHASE: ACTIVE_DEV</span>
-            </div>
-            <span class="status-badge status-badge--dev">IN DEVELOPMENT</span>
-          </div>
-
-          <div class="product-card__body">
-            <h3 class="product-card__title">Apollo</h3>
-            <p class="product-card__subtitle">Non-destructive photo &amp; image editor powered by local AI.</p>
-            <p class="product-card__desc">
-              A native Windows photo editing and thumbnail workspace engineered for instant responsiveness. Apollo focuses on GPU-accelerated non-destructive layers, masks, color adjustments, and local AI retouching—working fully offline on your own hardware after a one-time model download, with zero creative-cloud subscriptions.
-            </p>
-
-            <ul class="spec-matrix" aria-label="Apollo technical specifications">
-              <li class="spec-chip spec-chip--indigo">LAYER_GRAPH</li>
-              <li class="spec-chip spec-chip--indigo">NON_DESTRUCTIVE</li>
-              <li class="spec-chip">LOCAL_INFERENCE</li>
-              <li class="spec-chip">RAW_PIPELINE</li>
-            </ul>
-          </div>
-
-          <div class="product-card__actions">
-            <a
-              href="https://github.com/YBV-Software"
-              class="btn btn--secondary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Follow Progress on GitHub</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- 03 / YBV AI Website Generator (Roadmap Module) -->
-        <article class="product-card hud-panel" id="webgen" data-spotlight>
-          <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
-          <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
-          <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
-          <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
-
-          <div class="product-card__meta">
-            <div class="product-card__index">
-              <span class="mod-id mod-id--muted">MOD_03 // WEB_COMPILER</span>
-              <span class="mono-phase">GOAL: <span data-goal-amount>€0 / €150</span></span>
-            </div>
-            <span class="status-badge status-badge--roadmap">ROADMAP</span>
-          </div>
-
-          <div class="product-card__body">
-            <h3 class="product-card__title">YBV AI Website Generator</h3>
-            <p class="product-card__subtitle">Static HTML, CSS &amp; vanilla JavaScript builder with zero lock-in.</p>
-            <p class="product-card__desc">
-              An upcoming free static website studio built to generate clean, production-grade websites without heavy frameworks, proprietary hosting, or platform lock-in. Export self-contained HTML, CSS, and vanilla JavaScript you own outright and deploy anywhere.
-            </p>
-
-            <ul class="spec-matrix" aria-label="YBV AI Website Generator technical specifications">
-              <li class="spec-chip spec-chip--indigo">STATIC_AST</li>
-              <li class="spec-chip">HTML5 / CSS3 / JS</li>
-              <li class="spec-chip">ZERO_RUNTIME_LOCK</li>
-            </ul>
-          </div>
-
-          <div class="product-card__actions">
-            <button
-              type="button"
-              class="btn btn--secondary"
-              data-donations-trigger
-              aria-expanded="false"
-              aria-controls="donations-popover"
-              aria-haspopup="dialog"
-            >
-              <span>Support Roadmap Goal</span>
-            </button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <div class="divider-wrap" aria-hidden="true"><hr class="hairline"></div>
-
-    <!-- ===============================================================
-         SECTION 02: STUDIO PRINCIPLES (Modular Stacked HUD Cards)
-         =============================================================== -->
-    <section class="section" id="principles" aria-labelledby="principles-heading">
-      <div class="col-narrative">
-        <div class="section-header">
-          <p class="section-label">
-            <span class="hud-index">02</span>
-            <span class="hud-sep" aria-hidden="true">//</span>
-            <span>ARCHITECTURE_PRINCIPLES</span>
-          </p>
-          <h2 class="section-title" id="principles-heading">Engineering standards that don't compromise.</h2>
-        </div>
-
-        <ol class="principles-stack">
-          <li class="principle-card principle-card--cyan hud-panel" data-spotlight>
-            <div class="principle-card__head">
-              <span class="principle-card__idx">[01]</span>
-              <span class="principle-card__sub">EXECUTION_MODEL // ON_DEVICE</span>
-            </div>
-            <h3 class="principle-card__title">Local-First Processing</h3>
-            <p class="principle-card__desc">
-              Every workflow executes natively on your own CPU and GPU with zero mandatory cloud uploads, zero internet latency, and zero artificial minute caps. Local AI features run offline after an optional one-time model download.
-            </p>
-          </li>
-
-          <li class="principle-card principle-card--indigo hud-panel" data-spotlight>
-            <div class="principle-card__head">
-              <span class="principle-card__idx">[02]</span>
-              <span class="principle-card__sub">PRIVACY_GUARD // ZERO_BEACONS</span>
-            </div>
-            <h3 class="principle-card__title">Zero Telemetry &amp; No Accounts</h3>
-            <p class="principle-card__desc">
-              Privacy is built into the architecture. YBV applications collect no usage analytics, run no background tracking services, and never require an account or sign-in to open your files.
-            </p>
-          </li>
-
-          <li class="principle-card principle-card--cyan hud-panel" data-spotlight>
-            <div class="principle-card__head">
-              <span class="principle-card__idx">[03]</span>
-              <span class="principle-card__sub">RUNTIME_CORE // RUST_NATIVE</span>
-            </div>
-            <h3 class="principle-card__title">Native Rust Performance</h3>
-            <p class="principle-card__desc">
-              Compiled as compact, hardware-accelerated Windows binaries—never bloated browser wrappers—delivering instant startup, disciplined memory footprints, and smooth Vulkan/DirectX 12 acceleration with CPU fallback.
-            </p>
-          </li>
-
-          <li class="principle-card principle-card--indigo hud-panel" data-spotlight>
-            <div class="principle-card__head">
-              <span class="principle-card__idx">[04]</span>
-              <span class="principle-card__sub">LICENSE_MODEL // ZERO_RENT</span>
-            </div>
-            <h3 class="principle-card__title">Free &amp; Subscription-Free</h3>
-            <p class="principle-card__desc">
-              Software should belong to the people using it. YBV releases are free ($0 USD) with no watermarks, no Pro paywalls, and no monthly rent—exporting open, industry-standard files you control forever.
-            </p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <div class="divider-wrap" aria-hidden="true"><hr class="hairline"></div>
-
-    <!-- ===============================================================
-         SECTION 03: FAQ (Single-Column HUD Accordion)
-         =============================================================== -->
-    <section class="section" id="faq" aria-labelledby="faq-heading">
-      <div class="col-narrative">
-        <div class="section-header">
-          <p class="section-label">
-            <span class="hud-index">03</span>
-            <span class="hud-sep" aria-hidden="true">//</span>
-            <span>QUERY_LOG</span>
-          </p>
-          <h2 class="section-title" id="faq-heading">Common questions.</h2>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary class="faq-item__q">
-              <span class="faq-item__qwrap">
-                <span class="faq-item__code" aria-hidden="true">Q.01</span>
-                <span>Is YBV Software free to use?</span>
-              </span>
-              <span class="faq-item__icon" aria-hidden="true"></span>
-            </summary>
-            <p class="faq-item__a">
-              Yes. YBV Software builds free desktop applications ($0 USD) supported by optional community donations, with zero subscriptions, zero Pro paywalls, and zero watermarks.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-item__q">
-              <span class="faq-item__qwrap">
-                <span class="faq-item__code" aria-hidden="true">Q.02</span>
-                <span>Do YBV Software apps run offline with local AI?</span>
-              </span>
-              <span class="faq-item__icon" aria-hidden="true"></span>
-            </summary>
-            <p class="faq-item__a">
-              Yes. Every YBV application executes locally on your own CPU or GPU with zero cloud uploads and zero usage caps. Local AI features such as Whisper subtitles in Orpheus work fully offline after an optional one-time local model download.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-item__q">
-              <span class="faq-item__qwrap">
-                <span class="faq-item__code" aria-hidden="true">Q.03</span>
-                <span>Which operating systems does YBV Software support?</span>
-              </span>
-              <span class="faq-item__icon" aria-hidden="true"></span>
-            </summary>
-            <p class="faq-item__a">
-              YBV Software builds native 64-bit desktop applications for Windows 10 and Windows 11, with GPU acceleration (Vulkan / DirectX 12) and CPU fallback.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-item__q">
-              <span class="faq-item__qwrap">
-                <span class="faq-item__code" aria-hidden="true">Q.04</span>
-                <span>Does YBV Software collect telemetry or require an account?</span>
-              </span>
-              <span class="faq-item__icon" aria-hidden="true"></span>
-            </summary>
-            <p class="faq-item__a">
-              No. YBV Software apps are privacy-first by default with zero telemetry, zero background tracking, and no user account or login required.
-            </p>
-          </details>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Minimal Studio Footer -->
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <div class="site-footer__brand">
-        <a href="#top" class="brand brand--sm">
-          <svg class="brand__logo" viewBox="0 0 64 64" width="22" height="22" fill="none" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="#f4f4f5"/>
-            <text
-              x="32"
-              y="33"
-              text-anchor="middle"
-              dominant-baseline="central"
-              font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-              font-size="23"
-              font-weight="700"
-              fill="#050507"
-            >YBV</text>
-          </svg>
-          <span class="brand__wordmark">YBV Software</span>
-        </a>
-        <span class="site-footer__copy">© 2026 YBV Software // LOCAL-FIRST STUDIO</span>
-      </div>
-
-      <nav class="site-footer__links" aria-label="Footer Links">
+      <nav class="topbar__nav" aria-label="Primary Navigation">
+        <a href="#suite" class="nav-item">YBV Suite</a>
+        <a href="#principles" class="nav-item">Principles</a>
         <a
           href="https://ybv-software.github.io/Orpheus/"
-          class="site-footer__link"
+          class="nav-item nav-item--ext"
           target="_blank"
           rel="noopener noreferrer"
-        >Orpheus</a>
+        >
+          <span>Orpheus</span>
+          <svg class="ico-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
         <a
           href="https://github.com/YBV-Software"
-          class="site-footer__link"
+          class="nav-item nav-item--ext"
           target="_blank"
           rel="noopener noreferrer"
-        >GitHub</a>
-        <a href="llms.txt" class="site-footer__link">llms.txt</a>
+        >
+          <span>GitHub</span>
+          <svg class="ico-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </nav>
+
+      <div class="topbar__actions">
+        <a
+          href="https://github.com/YBV-Software/Orpheus/releases/download/v1.0.13/Orpheus-v1.0.13-Setup.exe"
+          class="btn btn--primary btn--nav"
+        >
+          <svg class="ico-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.25v7.5m0 0L4.75 6.5M8 9.75l3.25-3.25M2.5 13h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Download Orpheus</span>
+        </a>
         <button
           type="button"
-          class="site-footer__link site-footer__btn"
+          class="btn btn--support btn--nav"
           data-donations-trigger
           aria-expanded="false"
           aria-controls="donations-popover"
           aria-haspopup="dialog"
-        >Support YBV</button>
-      </nav>
+        >
+          <svg class="ico-xs" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 16.75C10 16.75 3.25 12.6 3.25 7.45C3.25 5.25 4.95 3.5 7.1 3.5C8.45 3.5 9.6 4.18 10 5.2C10.4 4.18 11.55 3.5 12.9 3.5C15.05 3.5 16.75 5.25 16.75 7.45C16.75 12.6 10 16.75 10 16.75Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Support YBV</span>
+        </button>
+      </div>
     </div>
-  </footer>
+  </header>
+
+  <!-- Wide 1360px Architectural Shell (Left Navigation Rail + Main Studio Column) -->
+  <div class="studio-shell">
+    <!-- Main Studio Column -->
+    <main class="studio-main" id="main-content">
+      <!-- ===============================================================
+           HERO: YBV Software Studio + Interactive YBV Project Switcher
+           =============================================================== -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero__grid">
+          <!-- Hero Left Column -->
+          <div class="hero__copy">
+            <div class="studio-badge-row">
+              <span class="studio-badge-emblem" aria-hidden="true">YBV</span>
+              <div class="studio-badge-meta">
+                <span class="studio-badge-meta__title">YBV SOFTWARE <span class="badge-ver">STUDIO HUB</span></span>
+                <span class="studio-badge-meta__sub">LOCAL-FIRST CREATIVE &amp; AI DESKTOP APPS</span>
+              </div>
+            </div>
+
+            <h1 class="hero__title" id="hero-heading">
+              Engineered for performance.
+              <span class="hero__accent">Designed for full creative control.</span>
+            </h1>
+
+            <p class="hero__subtitle">
+              High-performance Windows applications built for hardware-accelerated video editing, local AI transcription,
+              and rapid web creation.
+            </p>
+
+            <div class="hero__cta-wrap">
+              <div class="hero__cta-row">
+                <a href="#suite" class="btn btn--primary">
+                  <span>Explore Studio Projects</span>
+                  <svg class="ico-sm" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                    <path d="M9 3.5v11m0 0L4.75 10.25M9 14.5l4.25-4.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+
+                <a
+                  href="https://github.com/YBV-Software"
+                  class="btn btn--secondary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="ico-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                  </svg>
+                  <span>GitHub Organization</span>
+                </a>
+              </div>
+
+              <p class="cta-meta-line">
+                <span>Independent Software Studio</span>
+                <span aria-hidden="true">•</span>
+                <span>Native Desktop &amp; Local AI</span>
+                <span aria-hidden="true">•</span>
+                <span>Privacy-First</span>
+              </p>
+            </div>
+
+            <div class="proof-strip" aria-label="YBV Software studio overview">
+              <div class="proof-metric" data-spotlight>
+                <span class="proof-metric__val">3 Active</span>
+                <span class="proof-metric__label">Projects</span>
+              </div>
+              <div class="proof-metric" data-spotlight>
+                <span class="proof-metric__val">100% Local</span>
+                <span class="proof-metric__label">Execution</span>
+              </div>
+              <div class="proof-metric" data-spotlight>
+                <span class="proof-metric__val">Zero</span>
+                <span class="proof-metric__label">Subscriptions</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Column: Interactive YBV Project Switcher Window -->
+          <div class="hero__showcase">
+            <div class="app-window" data-spotlight>
+              <div class="app-window__chrome">
+                <div class="app-window__brand">
+                  <img
+                    src="assets/orpheus-icon.png"
+                    alt="YBV Flagship Icon"
+                    width="22"
+                    height="22"
+                    class="app-window__icon"
+                  >
+                  <span class="app-window__title">YBV Project Switcher</span>
+                </div>
+
+                <div class="mode-tabs" role="tablist" aria-label="YBV Software Projects">
+                  <button
+                    type="button"
+                    class="mode-tab is-active"
+                    role="tab"
+                    id="tab-proj-orpheus"
+                    aria-selected="true"
+                    aria-controls="project-panel-orpheus"
+                    data-project="orpheus"
+                  >
+                    Orpheus (v1.0.13)
+                  </button>
+                  <button
+                    type="button"
+                    class="mode-tab"
+                    role="tab"
+                    id="tab-proj-apollo"
+                    aria-selected="false"
+                    aria-controls="project-panel-apollo"
+                    data-project="apollo"
+                  >
+                    Apollo (In Dev)
+                  </button>
+                  <button
+                    type="button"
+                    class="mode-tab"
+                    role="tab"
+                    id="tab-proj-webgen"
+                    aria-selected="false"
+                    aria-controls="project-panel-webgen"
+                    data-project="webgen"
+                  >
+                    AI Website Generator (Roadmap)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Project Panel 1: Orpheus (Real Screenshot) -->
+              <div
+                class="project-panel"
+                id="project-panel-orpheus"
+                role="tabpanel"
+                aria-labelledby="tab-proj-orpheus"
+                data-project-panel="orpheus"
+              >
+                <div class="app-window__stage">
+                  <img
+                    src="assets/orpheus-studio-mode.jpg"
+                    alt="Orpheus v1.0.13 Studio Mode showing multi-track timeline, local Auto Subtitles, and Auto-Cut Silence"
+                    width="1024"
+                    height="625"
+                    fetchpriority="high"
+                    decoding="async"
+                    class="app-window__img"
+                  >
+                  <div class="app-window__caption-overlay">
+                    <span class="stage-chip">AVAILABLE NOW • ORPHEUS v1.0.13</span>
+                    <span class="stage-desc">Works offline after a one-time local speech-model download</span>
+                  </div>
+                </div>
+
+                <div class="project-summary">
+                  <div class="project-summary__copy">
+                    <h2 class="project-summary__title">Orpheus — Local AI Video Editor</h2>
+                    <p class="project-summary__text">
+                      Orpheus is a free, watermark-free Windows video editor for creators (long-form, podcasts, Shorts/Reels).
+                      Primary export is MP4 (H.264/HEVC) with burned-in or .srt subtitles; Premiere/Resolve .xml and VEGAS .edl are optional extras.
+                    </p>
+                  </div>
+                  <div class="project-summary__actions">
+                    <a
+                      href="https://github.com/YBV-Software/Orpheus/releases/download/v1.0.13/Orpheus-v1.0.13-Setup.exe"
+                      class="btn btn--primary btn--sm"
+                    >
+                      <span>Download v1.0.13</span>
+                    </a>
+                    <a
+                      href="https://ybv-software.github.io/Orpheus/"
+                      class="btn btn--secondary btn--sm"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>Open Orpheus Site ↗</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project Panel 2: Apollo (In Dev) -->
+              <div
+                class="project-panel"
+                id="project-panel-apollo"
+                role="tabpanel"
+                aria-labelledby="tab-proj-apollo"
+                data-project-panel="apollo"
+                hidden
+              >
+                <div class="app-window__stage app-window__stage--concept">
+                  <div class="concept-canvas concept-canvas--apollo">
+                    <div class="concept-chrome">
+                      <span>APOLLO // CREATIVE_WORKSPACE</span>
+                      <span class="concept-pill concept-pill--amber">IN DEVELOPMENT</span>
+                    </div>
+                    <div class="concept-body">
+                      <svg viewBox="0 0 420 140" fill="none" class="concept-svg" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="ap-curve" x1="20" y1="70" x2="400" y2="70" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#10b981"/>
+                            <stop offset="50%" stop-color="#fbbf24"/>
+                            <stop offset="100%" stop-color="#34d399"/>
+                          </linearGradient>
+                        </defs>
+                        <rect x="24" y="18" width="230" height="104" rx="8" fill="#070a0b" stroke="rgba(255,255,255,0.12)"/>
+                        <path d="M40 96 C 95 28, 165 110, 238 42" stroke="url(#ap-curve)" stroke-width="2.2" fill="none"/>
+                        <circle cx="114" cy="64" r="4.5" fill="#34d399"/>
+                        <circle cx="188" cy="76" r="4.5" fill="#fbbf24"/>
+                        <rect x="270" y="18" width="126" height="28" rx="6" fill="rgba(16,185,129,0.14)" stroke="rgba(52,211,153,0.38)"/>
+                        <rect x="270" y="56" width="126" height="28" rx="6" fill="rgba(245,158,11,0.14)" stroke="rgba(251,191,36,0.38)"/>
+                        <rect x="270" y="94" width="126" height="28" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+                      </svg>
+                      <div class="concept-tags">
+                        <span>GPU Layers &amp; Masks</span>
+                        <span>Local AI Retouching</span>
+                        <span>Zero Subscriptions</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="project-summary">
+                  <div class="project-summary__copy">
+                    <h2 class="project-summary__title">Apollo — Local AI Creative Media Workspace</h2>
+                    <p class="project-summary__text">
+                      Designed for fast photo editing, thumbnails, color work, and non-destructive layers running natively on your graphics card.
+                      Built on the same zero-bloat, local-first foundation as Orpheus—works offline after a one-time local model download with no monthly creative-cloud fees.
+                    </p>
+                  </div>
+                  <div class="project-summary__actions">
+                    <a
+                      href="https://github.com/YBV-Software"
+                      class="btn btn--primary btn--sm"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>Follow on GitHub ↗</span>
+                    </a>
+                    <a href="#apollo" class="btn btn--secondary btn--sm">
+                      <span>Suite Overview</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project Panel 3: AI Website Generator (Roadmap) -->
+              <div
+                class="project-panel"
+                id="project-panel-webgen"
+                role="tabpanel"
+                aria-labelledby="tab-proj-webgen"
+                data-project-panel="webgen"
+                hidden
+              >
+                <div class="app-window__stage app-window__stage--concept">
+                  <div class="concept-canvas concept-canvas--webgen">
+                    <div class="concept-chrome">
+                      <span>YBV_WEBGEN // STATIC_EXPORT_STUDIO</span>
+                      <span class="concept-pill concept-pill--emerald">ROADMAP GOAL • <span data-goal-amount>€0 / €150</span></span>
+                    </div>
+                    <div class="concept-body">
+                      <div class="concept-code">
+                        <span>&lt;section class="studio-hero"&gt;</span>
+                        <span>&nbsp;&nbsp;&lt;h1&gt;Clean HTML, CSS &amp; Vanilla JS&lt;/h1&gt;</span>
+                        <span>&nbsp;&nbsp;&lt;p&gt;Zero framework bloat. Host anywhere.&lt;/p&gt;</span>
+                        <span>&lt;/section&gt;</span>
+                      </div>
+                      <div class="concept-tags">
+                        <span>Production-Grade Output</span>
+                        <span>100% Free Goal</span>
+                        <span>Zero Lock-In</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="project-summary">
+                  <div class="project-summary__copy">
+                    <h2 class="project-summary__title">YBV AI Website Generator — Free Static Site Studio</h2>
+                    <p class="project-summary__text">
+                      An upcoming free AI studio that crafts crisp, production-grade websites with clean HTML, CSS, and JavaScript you own outright.
+                      Funded directly by community support with a transparent €150 milestone so anyone can ship fast sites without bloat.
+                    </p>
+                  </div>
+                  <div class="project-summary__actions">
+                    <button
+                      type="button"
+                      class="btn btn--primary btn--sm"
+                      data-donations-trigger
+                      aria-expanded="false"
+                      aria-controls="donations-popover"
+                      aria-haspopup="dialog"
+                    >
+                      <span>Support This Goal</span>
+                    </button>
+                    <a href="#webgen" class="btn btn--secondary btn--sm">
+                      <span>Suite Overview</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION 01: YBV SUITE (Compact 3-Product Studio Cards)
+           =============================================================== -->
+      <section class="section" id="suite" aria-labelledby="suite-heading">
+        <div class="section-head">
+          <div class="section-head__eyebrow">
+            <span class="hud-index">01</span>
+            <span class="hud-sep">/</span>
+            <span>YBV SUITE</span>
+          </div>
+          <h2 class="section-title" id="suite-heading">
+            Three focused apps, <span class="hl-emerald">one offline-first philosophy.</span>
+          </h2>
+        </div>
+
+        <div class="suite-grid">
+          <article class="suite-card suite-card--orpheus" data-spotlight>
+            <div class="suite-card__head">
+              <img src="assets/orpheus-icon.png" alt="Orpheus Icon" width="40" height="40" class="suite-icon-img">
+              <div>
+                <span class="status-pill status-pill--emerald">Available • v1.0.13</span>
+                <h3 class="suite-card__title">Orpheus</h3>
+              </div>
+            </div>
+            <p class="suite-card__desc">
+              Orpheus is a free, watermark-free Windows video editor for creators (long-form, podcasts, Shorts/Reels).
+              Primary export is MP4 (H.264/HEVC) with burned-in or .srt subtitles; Premiere/Resolve .xml and VEGAS .edl are optional extras.
+            </p>
+            <div class="suite-card__actions">
+              <a
+                href="https://github.com/YBV-Software/Orpheus/releases/download/v1.0.13/Orpheus-v1.0.13-Setup.exe"
+                class="btn btn--primary btn--sm"
+              >
+                <span>Download</span>
+              </a>
+              <a
+                href="https://ybv-software.github.io/Orpheus/"
+                class="btn btn--secondary btn--sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Open Orpheus Page ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="suite-card" id="apollo" data-spotlight>
+            <div class="suite-card__head">
+              <span class="suite-glyph suite-glyph--amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M12 2.5V5M12 19V21.5M2.5 12H5M19 12H21.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div>
+                <span class="status-pill status-pill--amber">In Development</span>
+                <h3 class="suite-card__title">Apollo</h3>
+              </div>
+            </div>
+            <p class="suite-card__desc">
+              Fast, local creative media workspace built for photo editing, thumbnails, retouching, and non-destructive layers on your GPU.
+              Designed for instant responsiveness and local AI workflows that work offline after a one-time model download, with zero monthly subscriptions.
+            </p>
+            <div class="suite-card__actions">
+              <a
+                href="https://github.com/YBV-Software"
+                class="btn btn--secondary btn--sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Follow Updates on GitHub ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="suite-card" id="webgen" data-spotlight>
+            <div class="suite-card__head">
+              <span class="suite-glyph suite-glyph--emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4.5" width="18" height="15" rx="3" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M3 9H21M9.5 13L7.5 15L9.5 17M14.5 13L16.5 15L14.5 17M12.6 12.2L11.4 17.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <span class="status-pill status-pill--amber">Roadmap Goal • <span data-goal-amount>€0 / €150</span></span>
+                <h3 class="suite-card__title">YBV AI Website Generator</h3>
+              </div>
+            </div>
+            <p class="suite-card__desc">
+              Upcoming free AI-powered studio for generating clean, production-grade websites without heavy frameworks or lock-in.
+              Exports fast, self-contained HTML, CSS, and JavaScript ready to publish anywhere.
+            </p>
+            <div class="suite-card__actions">
+              <button
+                type="button"
+                class="btn btn--support btn--sm"
+                data-donations-trigger
+                aria-expanded="false"
+                aria-controls="donations-popover"
+                aria-haspopup="dialog"
+              >
+                <span>Support YBV</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION 02: STUDIO PRINCIPLES
+           =============================================================== -->
+      <section class="section" id="principles" aria-labelledby="principles-heading">
+        <div class="section-head">
+          <div class="section-head__eyebrow">
+            <span class="hud-index">02</span>
+            <span class="hud-sep">/</span>
+            <span>PRINCIPLES</span>
+          </div>
+          <h2 class="section-title" id="principles-heading">
+            Built to respect <span class="hl-amber">your PC and your files.</span>
+          </h2>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card" data-spotlight>
+            <span class="principle-pill principle-pill--emerald">01 • ON-DEVICE</span>
+            <h3 class="principle-card__title">Local-First Execution</h3>
+            <p class="principle-card__body">
+              Every YBV application runs natively on your hardware with zero cloud uploads, zero usage caps, and zero internet latency.
+            </p>
+          </article>
+
+          <article class="principle-card" data-spotlight>
+            <span class="principle-pill principle-pill--amber">02 • LEAN NATIVE</span>
+            <h3 class="principle-card__title">Minimal Footprint</h3>
+            <p class="principle-card__body">
+              Lightweight native binaries with instant startup, disciplined memory usage, and zero background telemetry.
+            </p>
+          </article>
+
+          <article class="principle-card" data-spotlight>
+            <span class="principle-pill principle-pill--emerald">03 • ZERO LOCK-IN</span>
+            <h3 class="principle-card__title">Open &amp; Interoperable</h3>
+            <p class="principle-card__body">
+              YBV tools export clean, standard files that plug directly into your existing creative or web workflow.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           FOOTER (With Support YBV Popover Trigger)
+           =============================================================== -->
+      <footer class="footer">
+        <div class="footer__left">
+          <a href="#top" class="studio-brand studio-brand--sm">
+            <span class="studio-brand__mark">YBV</span>
+            <span class="studio-brand__name">Software</span>
+          </a>
+          <span class="footer__copy">© 2026 YBV Software</span>
+        </div>
+
+        <div class="footer__right">
+          <nav class="footer__links" aria-label="Footer Links">
+            <a href="https://ybv-software.github.io/Orpheus/" class="footer-link" target="_blank" rel="noopener noreferrer">Orpheus</a>
+            <a href="https://github.com/YBV-Software" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://revolut.me/yanismkbt" class="footer-link" target="_blank" rel="noopener noreferrer">Revolut</a>
+          </nav>
+
+          <button
+            type="button"
+            class="btn btn--support btn--sm"
+            data-donations-trigger
+            aria-expanded="false"
+            aria-controls="donations-popover"
+            aria-haspopup="dialog"
+          >
+            <svg class="ico-xs" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 16.75C10 16.75 3.25 12.6 3.25 7.45C3.25 5.25 4.95 3.5 7.1 3.5C8.45 3.5 9.6 4.18 10 5.2C10.4 4.18 11.55 3.5 12.9 3.5C15.05 3.5 16.75 5.25 16.75 7.45C16.75 12.6 10 16.75 10 16.75Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Support YBV</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
 
   <!-- Anchored Dark-Glass Support YBV Popover (Revolut Inline SVG QR + €0 / €150 Goal Bar) -->
   <div
@@ -747,7 +775,7 @@
   >
     <div class="donations-popover__head">
       <div>
-        <span class="mono-label">DIRECT SUPPORT VIA REVOLUT</span>
+        <span class="mono-label mono-label--amber">DIRECT SUPPORT VIA REVOLUT</span>
         <h2 class="donations-popover__title" id="donations-title">Support YBV Software</h2>
       </div>
       <button type="button" class="popover-close" id="donations-close" aria-label="Close support popover">
@@ -766,8 +794,8 @@
       <svg
         class="qr-svg"
         viewBox="0 0 37 37"
-        width="160"
-        height="160"
+        width="168"
+        height="168"
         shape-rendering="crispEdges"
         role="img"
         aria-label="QR code for https://revolut.me/yanismkbt"
@@ -785,7 +813,9 @@
         rel="noopener noreferrer"
       >
         <span>revolut.me/yanismkbt</span>
-        <span aria-hidden="true">↗</span>
+        <svg class="ico-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M5 11L11 5M11 5H6.5M11 5V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </a>
       <button type="button" class="btn-mini-copy" id="copy-revolut-btn" data-copy-text="https://revolut.me/yanismkbt">
         Copy
