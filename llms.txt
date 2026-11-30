@@ -1,0 +1,26 @@
+# YBV Software
+
+> Independent software studio crafting minimalist, bloat-free, privacy-first native desktop applications powered by local AI—with zero subscriptions, zero cloud lock-in, and zero telemetry.
+
+## About YBV Software
+
+YBV Software builds lightweight, hardware-accelerated Windows desktop tools engineered for speed and full user control. Every application follows three core principles:
+
+- **Local-First Execution:** Runs natively on your own hardware with no mandatory cloud uploads, no accounts, and no usage caps.
+- **Minimalist & Bloat-Free:** Compact native binaries with fast startup, disciplined memory usage, and zero background telemetry.
+- **Zero Lock-In:** Exports clean, industry-standard files that work seamlessly with existing creative and web workflows.
+
+## Software Suite
+
+- **[Orpheus (v1.0.13 — Available Now)](https://ybv-software.github.io/Orpheus/):** Free, watermark-free Windows 10/11 (64-bit) video editor built in Rust with GPU-accelerated MP4 (H.264/HEVC) export, multi-track editing, automatic silence removal, smart 9:16 vertical framing, and offline local AI subtitles (Whisper). Works offline after a one-time local speech-model download.
+- **Apollo (In Development):** Local-first creative media workspace for fast photo editing, thumbnails, retouching, and GPU-accelerated non-destructive layers.
+- **YBV AI Website Generator (Roadmap):** Free static website studio focused on exporting clean, framework-free HTML, CSS, and vanilla JavaScript.
+
+## Direct Links
+
+- [YBV Software Hub](https://ybv-software.github.io/)
+- [Orpheus Video Editor](https://ybv-software.github.io/Orpheus/)
+- [Orpheus Documentation & Summary (llms.txt)](https://ybv-software.github.io/Orpheus/llms.txt)
+- [GitHub Organization](https://github.com/YBV-Software)
+- [Orpheus GitHub Repository](https://github.com/YBV-Software/Orpheus)
+- [Orpheus v1.0.13 Release & Installer](https://github.com/YBV-Software/Orpheus/releases/tag/v1.0.13)
