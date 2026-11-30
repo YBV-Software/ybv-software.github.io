@@ -198,6 +198,15 @@
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <!-- Atmospheric Ambient Field (Shared YBV / Orpheus Obsidian + Cyan/Indigo Depth) -->
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-bloom ambient-bloom--cyan"></div>
+    <div class="ambient-bloom ambient-bloom--indigo"></div>
+    <div class="ambient-bloom ambient-bloom--deep"></div>
+    <div class="perspective-grid"></div>
+    <div class="ambient-grain"></div>
+  </div>
+
   <!-- Minimal Top Navigation -->
   <header class="site-header">
     <div class="site-header__inner">
@@ -237,10 +246,14 @@
          =============================================================== -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="col-narrative">
-        <p class="eyebrow">INDEPENDENT WINDOWS SOFTWARE STUDIO</p>
+        <p class="eyebrow">
+          <span class="pulse-dot pulse-dot--cyan" aria-hidden="true"></span>
+          <span>INDEPENDENT WINDOWS SOFTWARE STUDIO</span>
+        </p>
 
         <h1 class="hero__title" id="hero-heading">
-          Native desktop software built for speed, privacy, and local AI.
+          Native desktop software built for
+          <span class="hero__accent">speed, privacy, and local AI.</span>
         </h1>
 
         <p class="hero__lead">
@@ -281,7 +294,7 @@
 
       <div class="col-showcase product-stack">
         <!-- 01 / Orpheus (Featured Flagship Card) -->
-        <article class="product-card product-card--featured" id="orpheus">
+        <article class="product-card product-card--featured" id="orpheus" data-spotlight>
           <div class="product-card__meta">
             <div class="product-card__index">
               <span class="mono-num">01</span>
@@ -346,7 +359,7 @@
         </article>
 
         <!-- 02 / Apollo (In Development) -->
-        <article class="product-card" id="apollo">
+        <article class="product-card" id="apollo" data-spotlight>
           <div class="product-card__meta">
             <div class="product-card__index">
               <span class="mono-num">02</span>
@@ -385,7 +398,7 @@
         </article>
 
         <!-- 03 / YBV AI Website Generator (Roadmap) -->
-        <article class="product-card" id="webgen">
+        <article class="product-card" id="webgen" data-spotlight>
           <div class="product-card__meta">
             <div class="product-card__index">
               <span class="mono-num">03</span>
