@@ -198,38 +198,81 @@
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Atmospheric Ambient Field (Shared YBV / Orpheus Obsidian + Cyan/Indigo Depth) -->
+  <!-- Multi-Layered Atmospheric Nebula, Grid, Scanline & Grain Backdrop -->
   <div class="ambient-field" aria-hidden="true">
     <div class="ambient-bloom ambient-bloom--cyan"></div>
     <div class="ambient-bloom ambient-bloom--indigo"></div>
     <div class="ambient-bloom ambient-bloom--deep"></div>
     <div class="perspective-grid"></div>
+    <div class="ambient-scanlines"></div>
     <div class="ambient-grain"></div>
   </div>
 
-  <!-- Minimal Top Navigation -->
+  <!-- Wide-Desktop Floating HUD Margin Coordinate Rails (2K / 27-inch) -->
+  <aside class="hud-rail hud-rail--left" aria-hidden="true">
+    <div class="hud-rail__reticle">+</div>
+    <div class="hud-rail__stack">
+      <span class="hud-rail__tag">YBV.HUB</span>
+      <span class="hud-rail__line"></span>
+      <a href="#top" class="hud-rail__tick is-active" data-section-link="hero">00 // CMD</a>
+      <a href="#projects" class="hud-rail__tick" data-section-link="projects">01 // MODS</a>
+      <a href="#principles" class="hud-rail__tick" data-section-link="principles">02 // ARCH</a>
+      <a href="#faq" class="hud-rail__tick" data-section-link="faq">03 // FAQ</a>
+      <span class="hud-rail__line"></span>
+      <span class="hud-rail__coord" id="hud-scroll-y">Y:0000</span>
+    </div>
+    <div class="hud-rail__reticle">+</div>
+  </aside>
+
+  <aside class="hud-rail hud-rail--right" aria-hidden="true">
+    <div class="hud-rail__reticle">+</div>
+    <div class="hud-rail__stack">
+      <span class="hud-rail__tag">TELEMETRY</span>
+      <span class="hud-rail__line"></span>
+      <span class="hud-rail__readout">
+        <span class="hud-rail__k">SEC</span>
+        <span class="hud-rail__v" id="hud-active-sec">HERO</span>
+      </span>
+      <span class="hud-rail__readout">
+        <span class="hud-rail__k">RES</span>
+        <span class="hud-rail__v" id="hud-viewport">2560×1440</span>
+      </span>
+      <span class="hud-rail__readout">
+        <span class="hud-rail__k">NET</span>
+        <span class="hud-rail__v">LOCAL_ONLY</span>
+      </span>
+      <span class="hud-rail__line"></span>
+      <span class="hud-rail__coord">WIN64 // RUST</span>
+    </div>
+    <div class="hud-rail__reticle">+</div>
+  </aside>
+
+  <!-- Minimal High-Tech Top Navigation -->
   <header class="site-header">
     <div class="site-header__inner">
-      <a href="#top" class="brand" aria-label="YBV Software Home">
-        <svg class="brand__logo" viewBox="0 0 64 64" width="26" height="26" fill="none" aria-hidden="true">
-          <rect width="64" height="64" rx="14" fill="#f4f4f5"/>
-          <text
-            x="32"
-            y="33"
-            text-anchor="middle"
-            dominant-baseline="central"
-            font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="23"
-            font-weight="700"
-            fill="#050507"
-          >YBV</text>
-        </svg>
-        <span class="brand__wordmark">YBV Software</span>
-      </a>
+      <div class="brand-group">
+        <a href="#top" class="brand" aria-label="YBV Software Home">
+          <svg class="brand__logo" viewBox="0 0 64 64" width="26" height="26" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#f4f4f5"/>
+            <text
+              x="32"
+              y="33"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+              font-size="23"
+              font-weight="700"
+              fill="#050507"
+            >YBV</text>
+          </svg>
+          <span class="brand__wordmark">YBV Software</span>
+        </a>
+        <span class="brand__hud-tag" aria-hidden="true">STUDIO_HUB // WIN64</span>
+      </div>
 
       <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="#projects" class="site-nav__link">Projects</a>
-        <a href="#principles" class="site-nav__link">Principles</a>
+        <a href="#projects" class="site-nav__link" data-nav-link="projects">Projects</a>
+        <a href="#principles" class="site-nav__link" data-nav-link="principles">Principles</a>
         <a
           href="https://github.com/YBV-Software"
           class="site-nav__link"
@@ -242,38 +285,76 @@
 
   <main id="main-content" class="page">
     <!-- ===============================================================
-         HERO: Stacked Editorial Manifesto
+         HERO: Studio Command HUD Container (Stacked Vertical Flow)
          =============================================================== -->
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="col-narrative">
-        <p class="eyebrow">
-          <span class="pulse-dot pulse-dot--cyan" aria-hidden="true"></span>
-          <span>INDEPENDENT WINDOWS SOFTWARE STUDIO</span>
-        </p>
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="col-showcase">
+        <div class="hero-hud hud-panel" data-spotlight>
+          <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
 
-        <h1 class="hero__title" id="hero-heading">
-          Native desktop software built for
-          <span class="hero__accent">speed, privacy, and local AI.</span>
-        </h1>
+          <div class="hero-hud__sysbar">
+            <div class="sys-status">
+              <span class="pulse-dot pulse-dot--cyan" aria-hidden="true"></span>
+              <span>SYS.STATUS // ONLINE • RUST_NATIVE • ZERO_TELEMETRY • WIN64</span>
+            </div>
+            <span class="sys-node" aria-hidden="true">HUD_00 // YBV_STUDIO</span>
+          </div>
 
-        <p class="hero__lead">
-          YBV Software engineers compact, Rust-powered Windows applications that run entirely on your own hardware without cloud uploads or accounts. Every tool is crafted for offline-first creative work—free from telemetry, bloat, and recurring subscriptions.
-        </p>
+          <div class="hero-hud__body">
+            <p class="eyebrow">
+              <span class="eyebrow__bracket" aria-hidden="true">[</span>
+              <span>INDEPENDENT WINDOWS SOFTWARE STUDIO</span>
+              <span class="eyebrow__bracket" aria-hidden="true">]</span>
+            </p>
 
-        <div class="hero__actions">
-          <a href="#projects" class="pill-link pill-link--primary">
-            <span>Explore Projects</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-          <a
-            href="https://github.com/YBV-Software"
-            class="pill-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>GitHub @YBV-Software</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+            <h1 class="hero__title" id="hero-heading">
+              Native desktop software built for
+              <span class="hero__accent">speed, privacy, and local AI.</span>
+            </h1>
+
+            <p class="hero__lead">
+              YBV Software engineers compact, Rust-powered Windows applications that run entirely on your own hardware without cloud uploads or accounts. Every tool is crafted for offline-first creative work—free from telemetry, bloat, and recurring subscriptions.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#projects" class="pill-link pill-link--primary">
+                <span>Explore Projects</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                href="https://github.com/YBV-Software"
+                class="pill-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GitHub @YBV-Software</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Compact Horizontal Studio Telemetry Strip -->
+          <div class="telemetry-strip" aria-label="Live studio telemetry">
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__key">ACTIVE_BUILDS</span>
+              <span class="telemetry-cell__val telemetry-cell__val--cyan">03</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__key">LATEST_RELEASE</span>
+              <span class="telemetry-cell__val">ORPHEUS v1.0.13</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__key">TELEMETRY</span>
+              <span class="telemetry-cell__val telemetry-cell__val--cyan">0 BYTES</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-cell__key">CLOUD_LOCKIN</span>
+              <span class="telemetry-cell__val telemetry-cell__val--indigo">NONE</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -281,11 +362,15 @@
     <div class="divider-wrap" aria-hidden="true"><hr class="hairline"></div>
 
     <!-- ===============================================================
-         SECTION 01: STACKED PRODUCT SHOWCASE
+         SECTION 01: STACKED SCI-FI PRODUCT MODULES
          =============================================================== -->
     <section class="section" id="projects" aria-labelledby="projects-heading">
       <div class="col-narrative section-header">
-        <p class="section-label">PROJECTS</p>
+        <p class="section-label">
+          <span class="hud-index">01</span>
+          <span class="hud-sep" aria-hidden="true">//</span>
+          <span>PROJECTS_REGISTRY</span>
+        </p>
         <h2 class="section-title" id="projects-heading">Focused tools. One local-first foundation.</h2>
         <p class="section-intro">
           Three applications engineered to respect your hardware, your files, and your time.
@@ -293,14 +378,18 @@
       </div>
 
       <div class="col-showcase product-stack">
-        <!-- 01 / Orpheus (Featured Flagship Card) -->
-        <article class="product-card product-card--featured" id="orpheus" data-spotlight>
+        <!-- 01 / Orpheus (Featured Flagship Module) -->
+        <article class="product-card product-card--featured hud-panel" id="orpheus" data-spotlight>
+          <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
           <div class="product-card__meta">
             <div class="product-card__index">
-              <span class="mono-num">01</span>
-              <span class="mono-sep" aria-hidden="true">/</span>
-              <span class="mono-name">ORPHEUS</span>
+              <span class="mod-id mod-id--cyan">MOD_01 // VIDEO_ENGINE</span>
               <span class="mono-ver">v1.0.13</span>
+              <span class="mono-phase">BUILD: STABLE_X64</span>
             </div>
             <span class="status-badge status-badge--released">RELEASED</span>
           </div>
@@ -312,25 +401,40 @@
               Built natively for Windows 10 and 11 (64-bit), Orpheus pairs GPU-accelerated multi-track editing and color grading in Studio Mode with fast automatic silence removal and smart 9:16 vertical reframing in Creator Mode. Offline Whisper speech-to-text subtitles run directly on your GPU or CPU after a one-time local model download, exporting clean MP4 (H.264/HEVC) with burned-in or <code>.srt</code> captions—plus optional Premiere/Resolve <code>.xml</code> and VEGAS <code>.edl</code> timelines.
             </p>
 
-            <ul class="spec-list" aria-label="Orpheus specifications">
-              <li>Windows 10/11 (64-bit)</li>
-              <li>Rust + GPU Acceleration</li>
-              <li>39.05 MB Installer</li>
-              <li>Free &amp; Watermark-Free</li>
+            <ul class="spec-matrix" aria-label="Orpheus technical specifications">
+              <li class="spec-chip spec-chip--cyan">RUST + WGPU</li>
+              <li class="spec-chip spec-chip--cyan">WHISPER LOCAL AI</li>
+              <li class="spec-chip">39.05 MB</li>
+              <li class="spec-chip">H.264 / HEVC GPU</li>
+              <li class="spec-chip">XML / EDL</li>
+              <li class="spec-chip spec-chip--cyan">NO WATERMARK</li>
             </ul>
           </div>
 
           <figure class="product-preview">
             <div class="product-preview__frame">
-              <img
-                src="assets/orpheus-studio-mode.jpg"
-                alt="Orpheus v1.0.13 Studio Mode showing multi-track timeline, local Auto Subtitles, and Auto-Cut Silence"
-                width="1024"
-                height="625"
-                fetchpriority="high"
-                decoding="async"
-                class="product-preview__img"
-              >
+              <div class="preview-chrome" aria-hidden="true">
+                <div class="preview-chrome__left">
+                  <span class="preview-dot preview-dot--cyan"></span>
+                  <span>VIEWPORT // ORPHEUS_STUDIO_MODE.ORPH</span>
+                </div>
+                <span class="preview-chrome__right">1024×625 • WIN64 • LOCAL_GPU</span>
+              </div>
+              <div class="preview-stage">
+                <img
+                  src="assets/orpheus-studio-mode.jpg"
+                  alt="Orpheus v1.0.13 Studio Mode showing multi-track timeline, local Auto Subtitles, and Auto-Cut Silence"
+                  width="1024"
+                  height="625"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="product-preview__img"
+                >
+                <div class="preview-overlay" aria-hidden="true">
+                  <span class="preview-overlay__chip">STUDIO MODE • MULTI-TRACK + LOCAL AI</span>
+                  <span class="preview-overlay__meta">AUTO-CUT SILENCE • OFFLINE WHISPER</span>
+                </div>
+              </div>
             </div>
             <figcaption class="product-preview__caption">
               Orpheus v1.0.13 — Studio Mode with multi-track timeline, local Whisper captions, and Auto-Cut Silence.
@@ -358,13 +462,17 @@
           </div>
         </article>
 
-        <!-- 02 / Apollo (In Development) -->
-        <article class="product-card" id="apollo" data-spotlight>
+        <!-- 02 / Apollo (In Development Module) -->
+        <article class="product-card hud-panel" id="apollo" data-spotlight>
+          <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
           <div class="product-card__meta">
             <div class="product-card__index">
-              <span class="mono-num">02</span>
-              <span class="mono-sep" aria-hidden="true">/</span>
-              <span class="mono-name">APOLLO</span>
+              <span class="mod-id mod-id--indigo">MOD_02 // IMAGE_ENGINE</span>
+              <span class="mono-phase">PHASE: ACTIVE_DEV</span>
             </div>
             <span class="status-badge status-badge--dev">IN DEVELOPMENT</span>
           </div>
@@ -376,11 +484,11 @@
               A native Windows photo editing and thumbnail workspace engineered for instant responsiveness. Apollo focuses on GPU-accelerated non-destructive layers, masks, color adjustments, and local AI retouching—working fully offline on your own hardware after a one-time model download, with zero creative-cloud subscriptions.
             </p>
 
-            <ul class="spec-list" aria-label="Apollo planned capabilities">
-              <li>Windows 10/11 (64-bit)</li>
-              <li>Non-Destructive Layers &amp; Masks</li>
-              <li>Local AI Retouching</li>
-              <li>Offline-First</li>
+            <ul class="spec-matrix" aria-label="Apollo technical specifications">
+              <li class="spec-chip spec-chip--indigo">LAYER_GRAPH</li>
+              <li class="spec-chip spec-chip--indigo">NON_DESTRUCTIVE</li>
+              <li class="spec-chip">LOCAL_INFERENCE</li>
+              <li class="spec-chip">RAW_PIPELINE</li>
             </ul>
           </div>
 
@@ -397,13 +505,17 @@
           </div>
         </article>
 
-        <!-- 03 / YBV AI Website Generator (Roadmap) -->
-        <article class="product-card" id="webgen" data-spotlight>
+        <!-- 03 / YBV AI Website Generator (Roadmap Module) -->
+        <article class="product-card hud-panel" id="webgen" data-spotlight>
+          <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
           <div class="product-card__meta">
             <div class="product-card__index">
-              <span class="mono-num">03</span>
-              <span class="mono-sep" aria-hidden="true">/</span>
-              <span class="mono-name">YBV AI WEBSITE GENERATOR</span>
+              <span class="mod-id mod-id--muted">MOD_03 // WEB_COMPILER</span>
+              <span class="mono-phase">GOAL: <span data-goal-amount>€0 / €150</span></span>
             </div>
             <span class="status-badge status-badge--roadmap">ROADMAP</span>
           </div>
@@ -415,11 +527,10 @@
               An upcoming free static website studio built to generate clean, production-grade websites without heavy frameworks, proprietary hosting, or platform lock-in. Export self-contained HTML, CSS, and vanilla JavaScript you own outright and deploy anywhere.
             </p>
 
-            <ul class="spec-list" aria-label="YBV AI Website Generator planned capabilities">
-              <li>Clean HTML / CSS / Vanilla JS</li>
-              <li>Zero Framework Bloat</li>
-              <li>Host Anywhere</li>
-              <li>Community Goal: <span data-goal-amount>€0 / €150</span></li>
+            <ul class="spec-matrix" aria-label="YBV AI Website Generator technical specifications">
+              <li class="spec-chip spec-chip--indigo">STATIC_AST</li>
+              <li class="spec-chip">HTML5 / CSS3 / JS</li>
+              <li class="spec-chip">ZERO_RUNTIME_LOCK</li>
             </ul>
           </div>
 
@@ -442,54 +553,62 @@
     <div class="divider-wrap" aria-hidden="true"><hr class="hairline"></div>
 
     <!-- ===============================================================
-         SECTION 02: STUDIO PRINCIPLES (Stacked Vertical List)
+         SECTION 02: STUDIO PRINCIPLES (Modular Stacked HUD Cards)
          =============================================================== -->
     <section class="section" id="principles" aria-labelledby="principles-heading">
       <div class="col-narrative">
         <div class="section-header">
-          <p class="section-label">PRINCIPLES</p>
+          <p class="section-label">
+            <span class="hud-index">02</span>
+            <span class="hud-sep" aria-hidden="true">//</span>
+            <span>ARCHITECTURE_PRINCIPLES</span>
+          </p>
           <h2 class="section-title" id="principles-heading">Engineering standards that don't compromise.</h2>
         </div>
 
-        <ol class="principles-list">
-          <li class="principle-row">
-            <span class="principle-row__num" aria-hidden="true">01</span>
-            <div class="principle-row__content">
-              <h3 class="principle-row__title">Local-First Processing</h3>
-              <p class="principle-row__desc">
-                Every workflow executes natively on your own CPU and GPU with zero mandatory cloud uploads, zero internet latency, and zero artificial minute caps. Local AI features run offline after an optional one-time model download.
-              </p>
+        <ol class="principles-stack">
+          <li class="principle-card principle-card--cyan hud-panel" data-spotlight>
+            <div class="principle-card__head">
+              <span class="principle-card__idx">[01]</span>
+              <span class="principle-card__sub">EXECUTION_MODEL // ON_DEVICE</span>
             </div>
+            <h3 class="principle-card__title">Local-First Processing</h3>
+            <p class="principle-card__desc">
+              Every workflow executes natively on your own CPU and GPU with zero mandatory cloud uploads, zero internet latency, and zero artificial minute caps. Local AI features run offline after an optional one-time model download.
+            </p>
           </li>
 
-          <li class="principle-row">
-            <span class="principle-row__num" aria-hidden="true">02</span>
-            <div class="principle-row__content">
-              <h3 class="principle-row__title">Zero Telemetry &amp; No Accounts</h3>
-              <p class="principle-row__desc">
-                Privacy is built into the architecture. YBV applications collect no usage analytics, run no background tracking services, and never require an account or sign-in to open your files.
-              </p>
+          <li class="principle-card principle-card--indigo hud-panel" data-spotlight>
+            <div class="principle-card__head">
+              <span class="principle-card__idx">[02]</span>
+              <span class="principle-card__sub">PRIVACY_GUARD // ZERO_BEACONS</span>
             </div>
+            <h3 class="principle-card__title">Zero Telemetry &amp; No Accounts</h3>
+            <p class="principle-card__desc">
+              Privacy is built into the architecture. YBV applications collect no usage analytics, run no background tracking services, and never require an account or sign-in to open your files.
+            </p>
           </li>
 
-          <li class="principle-row">
-            <span class="principle-row__num" aria-hidden="true">03</span>
-            <div class="principle-row__content">
-              <h3 class="principle-row__title">Native Rust Performance</h3>
-              <p class="principle-row__desc">
-                Compiled as compact, hardware-accelerated Windows binaries—never bloated browser wrappers—delivering instant startup, disciplined memory footprints, and smooth Vulkan/DirectX 12 acceleration with CPU fallback.
-              </p>
+          <li class="principle-card principle-card--cyan hud-panel" data-spotlight>
+            <div class="principle-card__head">
+              <span class="principle-card__idx">[03]</span>
+              <span class="principle-card__sub">RUNTIME_CORE // RUST_NATIVE</span>
             </div>
+            <h3 class="principle-card__title">Native Rust Performance</h3>
+            <p class="principle-card__desc">
+              Compiled as compact, hardware-accelerated Windows binaries—never bloated browser wrappers—delivering instant startup, disciplined memory footprints, and smooth Vulkan/DirectX 12 acceleration with CPU fallback.
+            </p>
           </li>
 
-          <li class="principle-row">
-            <span class="principle-row__num" aria-hidden="true">04</span>
-            <div class="principle-row__content">
-              <h3 class="principle-row__title">Free &amp; Subscription-Free</h3>
-              <p class="principle-row__desc">
-                Software should belong to the people using it. YBV releases are free ($0 USD) with no watermarks, no Pro paywalls, and no monthly rent—exporting open, industry-standard files you control forever.
-              </p>
+          <li class="principle-card principle-card--indigo hud-panel" data-spotlight>
+            <div class="principle-card__head">
+              <span class="principle-card__idx">[04]</span>
+              <span class="principle-card__sub">LICENSE_MODEL // ZERO_RENT</span>
             </div>
+            <h3 class="principle-card__title">Free &amp; Subscription-Free</h3>
+            <p class="principle-card__desc">
+              Software should belong to the people using it. YBV releases are free ($0 USD) with no watermarks, no Pro paywalls, and no monthly rent—exporting open, industry-standard files you control forever.
+            </p>
           </li>
         </ol>
       </div>
@@ -498,19 +617,26 @@
     <div class="divider-wrap" aria-hidden="true"><hr class="hairline"></div>
 
     <!-- ===============================================================
-         SECTION 03: FAQ (Minimal Single-Column Accordion)
+         SECTION 03: FAQ (Single-Column HUD Accordion)
          =============================================================== -->
     <section class="section" id="faq" aria-labelledby="faq-heading">
       <div class="col-narrative">
         <div class="section-header">
-          <p class="section-label">FAQ</p>
+          <p class="section-label">
+            <span class="hud-index">03</span>
+            <span class="hud-sep" aria-hidden="true">//</span>
+            <span>QUERY_LOG</span>
+          </p>
           <h2 class="section-title" id="faq-heading">Common questions.</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
             <summary class="faq-item__q">
-              <span>Is YBV Software free to use?</span>
+              <span class="faq-item__qwrap">
+                <span class="faq-item__code" aria-hidden="true">Q.01</span>
+                <span>Is YBV Software free to use?</span>
+              </span>
               <span class="faq-item__icon" aria-hidden="true"></span>
             </summary>
             <p class="faq-item__a">
@@ -520,7 +646,10 @@
 
           <details class="faq-item">
             <summary class="faq-item__q">
-              <span>Do YBV Software apps run offline with local AI?</span>
+              <span class="faq-item__qwrap">
+                <span class="faq-item__code" aria-hidden="true">Q.02</span>
+                <span>Do YBV Software apps run offline with local AI?</span>
+              </span>
               <span class="faq-item__icon" aria-hidden="true"></span>
             </summary>
             <p class="faq-item__a">
@@ -530,7 +659,10 @@
 
           <details class="faq-item">
             <summary class="faq-item__q">
-              <span>Which operating systems does YBV Software support?</span>
+              <span class="faq-item__qwrap">
+                <span class="faq-item__code" aria-hidden="true">Q.03</span>
+                <span>Which operating systems does YBV Software support?</span>
+              </span>
               <span class="faq-item__icon" aria-hidden="true"></span>
             </summary>
             <p class="faq-item__a">
@@ -540,7 +672,10 @@
 
           <details class="faq-item">
             <summary class="faq-item__q">
-              <span>Does YBV Software collect telemetry or require an account?</span>
+              <span class="faq-item__qwrap">
+                <span class="faq-item__code" aria-hidden="true">Q.04</span>
+                <span>Does YBV Software collect telemetry or require an account?</span>
+              </span>
               <span class="faq-item__icon" aria-hidden="true"></span>
             </summary>
             <p class="faq-item__a">
@@ -572,7 +707,7 @@
           </svg>
           <span class="brand__wordmark">YBV Software</span>
         </a>
-        <span class="site-footer__copy">© 2026 YBV Software</span>
+        <span class="site-footer__copy">© 2026 YBV Software // LOCAL-FIRST STUDIO</span>
       </div>
 
       <nav class="site-footer__links" aria-label="Footer Links">
@@ -601,7 +736,7 @@
     </div>
   </footer>
 
-  <!-- Anchored Monochrome Support YBV Popover (Revolut Inline SVG QR + €0 / €150 Goal Bar) -->
+  <!-- Anchored Dark-Glass Support YBV Popover (Revolut Inline SVG QR + €0 / €150 Goal Bar) -->
   <div
     class="donations-popover"
     id="donations-popover"
