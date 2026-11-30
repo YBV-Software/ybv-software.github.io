@@ -37,7 +37,7 @@
   <meta name="twitter:image" content="https://ybv-software.github.io/assets/og-banner.png">
   <meta name="twitter:image:alt" content="YBV Software: Creative Tools Built for Hardware Speed, Powered by Local AI">
 
-  <!-- Structured Data (Organization + WebSite + Flagship SoftwareApplication) -->
+  <!-- Structured Data (Organization + WebSite + Software Suite ItemList + FAQPage) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,47 +46,142 @@
         "@type": "Organization",
         "@id": "https://ybv-software.github.io/#organization",
         "name": "YBV Software",
+        "alternateName": "YBV Studio",
         "url": "https://ybv-software.github.io/",
         "logo": "https://ybv-software.github.io/favicon.svg",
-        "description": "Independent software studio building minimalist, bloat-free, privacy-first desktop apps powered by local AI.",
+        "description": "Independent Windows software studio building minimalist, bloat-free, privacy-first native desktop applications powered by local AI, with zero subscriptions, zero cloud uploads, and zero accounts.",
         "sameAs": [
-          "https://github.com/YBV-Software",
-          "https://github.com/YBV-Software/Orpheus"
+          "https://github.com/YBV-Software"
         ]
       },
       {
         "@type": "WebSite",
         "@id": "https://ybv-software.github.io/#website",
         "name": "YBV Software",
+        "alternateName": "YBV Studio",
         "url": "https://ybv-software.github.io/",
-        "description": "YBV Software crafts minimalist, bloat-free, privacy-first desktop apps with built-in local AI—featuring Orpheus video editor, Apollo, and upcoming creator tools.",
+        "description": "YBV Software crafts minimalist, bloat-free, privacy-first native Windows desktop apps with built-in local AI—featuring Orpheus video editor, Apollo, and YBV AI Website Generator.",
         "inLanguage": "en",
         "publisher": {
           "@id": "https://ybv-software.github.io/#organization"
+        },
+        "mainEntity": {
+          "@id": "https://ybv-software.github.io/#software-suite"
         }
       },
       {
-        "@type": "SoftwareApplication",
-        "name": "Orpheus",
-        "applicationCategory": "MultimediaApplication",
-        "applicationSubCategory": "Video Editor",
-        "operatingSystem": "Windows 10, Windows 11 (64-bit)",
-        "softwareVersion": "1.0.13",
-        "fileSize": "39.05 MB",
-        "isAccessibleForFree": true,
-        "url": "https://ybv-software.github.io/Orpheus/",
-        "downloadUrl": "https://github.com/YBV-Software/Orpheus/releases/download/v1.0.13/Orpheus-v1.0.13-Setup.exe",
-        "releaseNotes": "https://github.com/YBV-Software/Orpheus/releases/tag/v1.0.13",
-        "image": "https://ybv-software.github.io/assets/orpheus-studio-mode.jpg",
-        "description": "Orpheus is a free, watermark-free Windows video editor for creators (long-form, podcasts, Shorts/Reels). Primary export is MP4 (H.264/HEVC) with burned-in or .srt subtitles; Premiere/Resolve .xml and VEGAS .edl are optional extras.",
-        "author": {
-          "@id": "https://ybv-software.github.io/#organization"
+        "@type": "ItemList",
+        "@id": "https://ybv-software.github.io/#software-suite",
+        "name": "YBV Software Suite",
+        "description": "Minimalist, bloat-free, local-first Windows desktop applications powered by local AI.",
+        "numberOfItems": 3,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "@id": "https://ybv-software.github.io/#orpheus",
+              "name": "Orpheus",
+              "applicationCategory": "MultimediaApplication",
+              "applicationSubCategory": "Video Editor",
+              "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+              "softwareVersion": "1.0.13",
+              "fileSize": "39.05 MB",
+              "isAccessibleForFree": true,
+              "url": "https://ybv-software.github.io/Orpheus/",
+              "downloadUrl": "https://github.com/YBV-Software/Orpheus/releases/download/v1.0.13/Orpheus-v1.0.13-Setup.exe",
+              "releaseNotes": "https://github.com/YBV-Software/Orpheus/releases/tag/v1.0.13",
+              "image": "https://ybv-software.github.io/assets/orpheus-studio-mode.jpg",
+              "description": "Free, watermark-free native Windows 10/11 (64-bit) video editor built in Rust with GPU-accelerated multi-track timeline, color grading, automatic silence removal, smart 9:16 vertical reframing, and offline Whisper AI subtitles.",
+              "author": {
+                "@id": "https://ybv-software.github.io/#organization"
+              },
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareApplication",
+              "@id": "https://ybv-software.github.io/#apollo",
+              "name": "Apollo",
+              "applicationCategory": "DesignApplication",
+              "applicationSubCategory": "Photo & Image Editor",
+              "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+              "isAccessibleForFree": true,
+              "url": "https://ybv-software.github.io/#apollo",
+              "description": "In-development local-first creative photo and image editor for Windows 10/11 featuring multi-layer editing, non-destructive GPU-accelerated tools, and offline local AI retouching.",
+              "author": {
+                "@id": "https://ybv-software.github.io/#organization"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareApplication",
+              "@id": "https://ybv-software.github.io/#webgen",
+              "name": "YBV AI Website Generator",
+              "applicationCategory": "DeveloperApplication",
+              "applicationSubCategory": "Static Website Builder",
+              "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+              "isAccessibleForFree": true,
+              "url": "https://ybv-software.github.io/#webgen",
+              "description": "Roadmap static website builder designed to export clean, framework-free HTML, CSS, and vanilla JavaScript with zero vendor lock-in.",
+              "author": {
+                "@id": "https://ybv-software.github.io/#organization"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ybv-software.github.io/#faq",
+        "isPartOf": {
+          "@id": "https://ybv-software.github.io/#website"
         },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is YBV Software free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. YBV Software builds free desktop applications ($0 USD) supported by optional community donations, with zero subscriptions, zero Pro paywalls, and zero watermarks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do YBV Software apps run offline with local AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every YBV application executes locally on your own CPU or GPU with zero cloud uploads and zero usage caps. Local AI features such as Whisper subtitles in Orpheus work fully offline after an optional one-time local model download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which operating systems does YBV Software support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "YBV Software builds native 64-bit desktop applications for Windows 10 and Windows 11, with GPU acceleration (Vulkan / DirectX 12) and CPU fallback."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does YBV Software collect telemetry or require an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. YBV Software apps are privacy-first by default with zero telemetry, zero background tracking, and no user account or login required."
+            }
+          }
+        ]
       }
     ]
   }
